@@ -8,8 +8,6 @@
 2. 이 폴더에서:
 
    ```bash
-   git switch main
-   git merge g3biz-portal        # 작업 브랜치를 main에 합친 뒤
    git remote add origin https://github.com/<계정>/g3biz-portal.git
    git push -u origin main
    ```
