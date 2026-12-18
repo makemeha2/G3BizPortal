@@ -58,6 +58,29 @@ describe('DetailsPanel', () => {
     ]);
   });
 
+  test('repo → source row linking to the repository', async () => {
+    expect(rowLabels(await render(base))).not.toContain('source');
+    const root = await render({ ...base, repo: 'https://github.com/x/y' });
+    expect(rowLabels(root)).toContain('source');
+    expect(root.querySelector('.details-info a[href="https://github.com/x/y"]')).not.toBeNull();
+  });
+
+  test('stack rows follow a stack heading, in data order', async () => {
+    const root = await render({
+      ...base,
+      stack: [
+        { label: 'front', value: 'React 19' },
+        { label: 'back', value: 'Spring Boot 3' },
+      ],
+    });
+    expect(rowLabels(root)).toEqual(['status', 'stack', 'front', 'back']);
+    expect(root.querySelector('.details-info')?.text).toContain('Spring Boot 3');
+  });
+
+  test('no stack → no stack heading', async () => {
+    expect(rowLabels(await render(base))).not.toContain('stack');
+  });
+
   test('zero screenshots → no screenshot container', async () => {
     const root = await render(base);
     expect(root.querySelector('.details-shots')).toBeNull();

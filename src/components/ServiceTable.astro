@@ -1,5 +1,6 @@
 ---
 import { STATUS_LABEL, type Service } from '../data/types';
+import Icon from './Icon.astro';
 
 interface Props {
   services: Service[];
@@ -13,7 +14,7 @@ const { services } = Astro.props;
       <th scope="col">name</th>
       <th scope="col">description</th>
       <th scope="col">status</th>
-      <th scope="col"><span class="visually-hidden">details</span></th>
+      <th scope="col"><span class="visually-hidden">links</span></th>
     </tr>
   </thead>
   <tbody>
@@ -32,9 +33,25 @@ const { services } = Astro.props;
           <td class="svc-summary">{s.summary}</td>
           <td class="svc-status">{STATUS_LABEL[s.status]}</td>
           <td class="svc-details">
-            <a class="details-link" href={`#${s.id}`} aria-label={`${s.name} details`}>
-              details
-            </a>
+            <span class="svc-icons">
+              {s.url ? (
+                <a class="site-link" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} 사이트 열기`} title="사이트 열기">
+                  <Icon name="site" />
+                </a>
+              ) : (
+                <span class="icon-slot" />
+              )}
+              {s.repo ? (
+                <a class="repo-link" href={s.repo} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} GitHub 저장소`} title="GitHub 저장소">
+                  <Icon name="github" />
+                </a>
+              ) : (
+                <span class="icon-slot" />
+              )}
+              <a class="details-link" href={`#${s.id}`} aria-label={`${s.name} details`} title="자세히 보기">
+                <Icon name="details" />
+              </a>
+            </span>
           </td>
         </tr>
       ))

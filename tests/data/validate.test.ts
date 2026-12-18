@@ -96,6 +96,25 @@ describe('validateSite', () => {
     expect(errorsFor(siteWith({ services: [bad] }))).toContain('invalid status');
   });
 
+  test('accepts a github repo and stack rows', () => {
+    const ok = svc({ repo: 'https://github.com/x/y', stack: [{ label: 'front', value: 'React' }] });
+    expect(validateSite(siteWith({ services: [ok] }))).toEqual([]);
+  });
+
+  test('rejects a repo that is not a https://github.com/ url', () => {
+    expect(errorsFor(siteWith({ services: [svc({ repo: 'https://gitlab.com/x/y' })] }))).toContain('repo');
+  });
+
+  test('rejects empty stack label or value', () => {
+    const bad = svc({ stack: [{ label: 'front', value: ' ' }] });
+    expect(errorsFor(siteWith({ services: [bad] }))).toContain('stack');
+  });
+
+  test('rejects unknown stack row keys', () => {
+    const bad = svc({ stack: [{ label: 'front', value: 'React', vlaue: 'x' } as never] });
+    expect(errorsFor(siteWith({ services: [bad] }))).toContain('unknown key "vlaue"');
+  });
+
   test('rejects empty summary', () => {
     expect(errorsFor(siteWith({ services: [svc({ summary: '  ' })] }))).toContain('summary');
   });

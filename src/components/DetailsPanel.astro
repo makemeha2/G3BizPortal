@@ -31,8 +31,36 @@ const titleId = `${s.id}-title`;
               </tr>
             )
           }
+          {
+            s.repo && (
+              <tr>
+                <th scope="row">source</th>
+                <td>
+                  <a href={s.repo} target="_blank" rel="noopener noreferrer">
+                    {s.repo.replace(/^https:\/\//, '')}
+                  </a>{' '}
+                  ↗
+                </td>
+              </tr>
+            )
+          }
           {s.since && <tr><th scope="row">since</th><td>{s.since}</td></tr>}
           {s.period && <tr><th scope="row">period</th><td>{s.period}</td></tr>}
+          {
+            s.stack && s.stack.length > 0 && (
+              <>
+                <tr class="stack-head">
+                  <th scope="rowgroup" colspan="2">stack</th>
+                </tr>
+                {s.stack.map((row) => (
+                  <tr class="stack-row">
+                    <th scope="row">{row.label}</th>
+                    <td>{row.value}</td>
+                  </tr>
+                ))}
+              </>
+            )
+          }
         </tbody>
       </table>
       {

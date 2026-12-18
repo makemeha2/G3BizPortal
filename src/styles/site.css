@@ -1,10 +1,10 @@
-/* g3biz.kr — nginx.org-style, deliberately plain. No web fonts, no transitions. */
+/* g3biz.kr — nginx.org-style, deliberately plain. One self-hosted web font (Nanum Gothic), no transitions. */
 
 :root {
   --green: #094;
   --rule: #ddd;
   --dim: #777;
-  --font: Verdana, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --font: 'Nanum Gothic', Verdana, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --logo-font: Georgia, 'Times New Roman', serif;
 }
 
@@ -21,7 +21,7 @@ body {
   background: #fff;
   color: #000;
   font-family: var(--font);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -40,12 +40,12 @@ p {
 }
 
 h1 {
-  font-size: 15px;
+  font-size: 17px;
   margin: 0 0 4px;
 }
 
 h2 {
-  font-size: 13px;
+  font-size: 14px;
   margin: 16px 0 6px;
 }
 
@@ -147,7 +147,7 @@ h2 {
 
 .services th {
   text-align: left;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: bold;
   border-top: 2px solid var(--green);
   border-bottom: 1px solid var(--green);
@@ -178,6 +178,32 @@ h2 {
 .svc-details {
   text-align: right;
   white-space: nowrap;
+  vertical-align: middle;
+}
+
+.svc-icons {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.svc-icons > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+}
+
+.svc-icons a {
+  color: var(--green);
+}
+
+.svc-icons a:hover {
+  background: #e8f4ec;
+}
+
+.icon {
+  display: block;
 }
 
 .services td:last-child,
@@ -189,7 +215,7 @@ h2 {
 
 @media (max-width: 720px) {
   body {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .page {
@@ -252,7 +278,7 @@ h2 {
     border-bottom: 1px solid var(--rule);
     padding: 4px 0;
     margin: 6px 0 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .tagline {
@@ -339,9 +365,14 @@ h2 {
     grid-area: details;
   }
 
-  .svc-details::before {
-    content: '\00a0·\00a0';
-    color: var(--dim);
+  .svc-details {
+    margin-left: 6px;
+  }
+
+  /* bigger touch targets */
+  .svc-icons > * {
+    width: 30px;
+    height: 26px;
   }
 
   .svc-summary {
@@ -362,14 +393,14 @@ h2 {
   z-index: 10;
   align-items: flex-start;
   justify-content: center;
-  padding: 48px 24px;
+  padding: 32px 24px;
   background: rgba(0, 0, 0, 0.35);
   overflow-y: auto;
 }
 
 .details-panel {
   width: 100%;
-  max-width: 620px;
+  max-width: 960px;
   background: #fff;
   border: 1px solid #888;
 }
@@ -379,18 +410,18 @@ h2 {
   justify-content: space-between;
   align-items: baseline;
   border-bottom: 2px solid var(--green);
-  padding: 6px 12px;
+  padding: 8px 18px;
 }
 
 .details-bar h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .details-body {
-  padding: 10px 12px 12px;
+  padding: 14px 18px 18px;
 }
 
 .details-info {
@@ -409,15 +440,26 @@ h2 {
   padding: 1px 0;
 }
 
+.details-info .stack-head th {
+  color: #000;
+  font-weight: bold;
+  padding-top: 8px;
+}
+
+.details-info .stack-row th {
+  padding-left: 10px;
+}
+
 .details-shots {
   display: flex;
-  gap: 8px;
-  margin: 10px 0;
+  gap: 12px;
+  margin: 14px 0;
 }
 
 .details-shots a {
   flex: 1 1 0;
   min-width: 0;
+  max-width: calc(50% - 6px); /* one or two shots stay ~460px, three share the row */
 }
 
 .details-shots img {
@@ -451,6 +493,7 @@ h2 {
 
   .details-shots a {
     flex: 0 0 70%;
+    max-width: none;
     scroll-snap-align: start;
   }
 }

@@ -1,7 +1,8 @@
 import { STATUS_LABEL, type Site } from './types';
 
 const SITE_KEYS = ['title', 'tagline', 'about', 'now', 'contacts', 'services'];
-const SERVICE_KEYS = ['id', 'name', 'url', 'status', 'summary', 'description', 'since', 'period', 'screenshots'];
+const SERVICE_KEYS = ['id', 'name', 'url', 'status', 'summary', 'description', 'since', 'period', 'screenshots', 'repo', 'stack'];
+const STACK_KEYS = ['label', 'value'];
 const SHOT_KEYS = ['src', 'alt', 'width', 'height'];
 
 function unknownKeys(obj: object, allowed: string[], where: string): string[] {
@@ -37,6 +38,13 @@ export function validateSite(site: Site): string[] {
     if (!ID_RE.test(s.id)) errors.push(`invalid id (use a-z, 0-9, -): "${s.id}"`);
     if (blank(s.summary)) errors.push(`${s.id}: summary is empty`);
     if (s.url !== undefined && !s.url.startsWith('https://')) errors.push(`${s.id}: url must be https: "${s.url}"`);
+    if (s.repo !== undefined && !s.repo.startsWith('https://github.com/')) {
+      errors.push(`${s.id}: repo must start with https://github.com/: "${s.repo}"`);
+    }
+    for (const row of s.stack ?? []) {
+      errors.push(...unknownKeys(row, STACK_KEYS, `${s.id} stack`));
+      if (blank(row.label ?? '') || blank(row.value ?? '')) errors.push(`${s.id}: stack row needs label and value`);
+    }
     if (s.screenshots.length > 3) errors.push(`${s.id}: at most 3 screenshots (has ${s.screenshots.length})`);
     for (const shot of s.screenshots) {
       errors.push(...unknownKeys(shot, SHOT_KEYS, `${s.id} screenshot`));

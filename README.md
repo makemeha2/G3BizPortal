@@ -39,11 +39,16 @@ now: {
   id: 'my-app',                 // 영어 소문자·숫자·하이픈. 주소 g3biz.kr/#my-app 이 됩니다
   name: 'My App',
   url: 'https://my-app.example',// 없으면 지우세요 (종료·출시 전 서비스)
+  repo: 'https://github.com/makemeha2/my-app', // 공개 저장소만. 없으면 지우세요 (GitHub 아이콘이 사라짐)
   status: 'running',            // 'running' | 'coming-soon' | 'archived'
   summary: '표에 보이는 한 줄 설명',
   description: 'details 창 설명.\n줄바꿈은 \\n 으로.',
   since: '2026',                // 선택
   period: '2024 – 2025',        // 선택 (종료된 서비스의 운영 기간 등)
+  stack: [                      // details 창의 기술 스택. 없으면 지우세요
+    { label: 'front', value: 'React 19 · TypeScript' },
+    { label: 'infra', value: 'Cloudflare Pages' },
+  ],
   screenshots: [],              // 0~3장
 },
 ```

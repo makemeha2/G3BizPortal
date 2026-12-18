@@ -28,6 +28,43 @@ describe('services table', () => {
   });
 });
 
+describe('service icon buttons', () => {
+  test.each(site.services)('$id: three aligned slots: site, repo, details', (s) => {
+    const slots = root.querySelectorAll(`tr[data-service="${s.id}"] .svc-icons > *`);
+    expect(slots).toHaveLength(3);
+    const [siteSlot, repoSlot, detailsSlot] = slots;
+    if (s.url) expect(siteSlot.getAttribute('href')).toBe(s.url);
+    else expect(siteSlot.tagName).not.toBe('A');
+    if (s.repo) expect(repoSlot.getAttribute('href')).toBe(s.repo);
+    else expect(repoSlot.tagName).not.toBe('A');
+    expect(detailsSlot.getAttribute('href')).toBe(`#${s.id}`);
+  });
+
+  test('every icon link is an svg with an accessible name and a tooltip, no visible text', () => {
+    const links = root.querySelectorAll('.svc-icons a');
+    expect(links.length).toBeGreaterThan(0);
+    for (const a of links) {
+      expect(a.querySelector('svg'), a.toString()).not.toBeNull();
+      expect(a.getAttribute('aria-label')).toBeTruthy();
+      expect(a.getAttribute('title')).toBeTruthy();
+      expect(a.text.trim()).toBe('');
+    }
+  });
+
+  test('external icon links open in a new tab with rel=noopener', () => {
+    for (const a of root.querySelectorAll('.svc-icons a.site-link, .svc-icons a.repo-link')) {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toContain('noopener');
+    }
+  });
+
+  test('heyso-minigames links its public GitHub repo', () => {
+    expect(site.services.find((s) => s.id === 'heyso-minigames')?.repo).toBe(
+      'https://github.com/makemeha2/HeysoMiniGames',
+    );
+  });
+});
+
 describe('page content', () => {
   test('h1 is the GGG title', () => {
     expect(root.querySelector('h1')?.text).toContain('GGG — Greater Good Grove');
@@ -66,4 +103,26 @@ test('long unbroken names, summaries and panel titles wrap instead of overflowin
     const rules = css.match(new RegExp(`[^}]*${sel.replace('.', '\\.')}[^{]*\\{[^}]*\\}`, 'g')) ?? [];
     expect(rules.some((r) => /overflow-wrap:\s*anywhere/.test(r)), sel).toBe(true);
   }
+});
+
+const builtCss = () =>
+  readdirSync('dist/_astro')
+    .filter((f) => f.endsWith('.css'))
+    .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
+    .join('');
+
+test('Nanum Gothic is self-hosted and used as the body font', () => {
+  const css = builtCss();
+  const faces = css.match(/@font-face\{[^}]*Nanum Gothic[^}]*\}/g) ?? [];
+  expect(faces.length).toBeGreaterThan(0);
+  for (const f of faces) expect(f).not.toMatch(/url\(\s*["']?https?:/);
+  expect(css).toMatch(/--font:\s*["']?Nanum Gothic/);
+});
+
+test('details panel is wide on desktop (960px)', () => {
+  expect(builtCss()).toMatch(/\.details-panel\{[^}]*max-width:960px/);
+});
+
+test('a lone screenshot is capped at half the panel width on desktop', () => {
+  expect(builtCss()).toMatch(/\.details-shots a\{[^}]*max-width:calc\(50% - 6px\)/);
 });
