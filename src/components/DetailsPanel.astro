@@ -15,6 +15,7 @@ const titleId = `${s.id}-title`;
       <a class="details-close" href="#" aria-label="닫기">[close]</a>
     </div>
     <div class="details-body">
+      <p class="details-desc">{s.description}</p>
       <table class="details-info">
         <tbody>
           <tr><th scope="row">status</th><td>{STATUS_LABEL[s.status]}</td></tr>
@@ -74,7 +75,6 @@ const titleId = `${s.id}-title`;
           </div>
         )
       }
-      <p class="details-desc">{s.description}</p>
     </div>
   </div>
 </section>

@@ -28,10 +28,11 @@ export const site: Site = {
       name: 'OrderFit',
       url: 'https://orderfit.biz',
       status: 'running',
-      summary: '카톡·문자로 받은 도매 주문을 ERP 엑셀로 바꿔줍니다.',
+      summary: '수·발주 시스템없이 문자 등으로 주문받는 도매업의 수작업을 줄이기 위해 만든 AI 자동화 주문 매칭 서비스 입니다.',
       description:
         '도매업체 영업담당자가 거래처에서 카톡·문자로 받은 주문을 붙여 넣으면, AI가 회사 품목코드를 찾아 수량·단위와 함께 정리합니다.\n' +
-        '본사는 검수한 주문을 쓰던 ERP 업로드 양식 그대로 엑셀로 내려받습니다. 거래처에는 아무것도 바꾸라고 하지 않는 것이 원칙입니다.',
+        '본사는 검수한 주문을 쓰던 ERP 업로드 양식 그대로 엑셀로 내려받습니다.\n' +
+        '서비스형 소프트웨어 형태이며 구독을 통해 서비스를 이용할 수 있습니다. 사용할수록 우리회사에 맞는 더 똑똑해지는 서비스를 만나볼 수 있습니다.',
       stack: [
         { label: 'front', value: 'React 19 · TypeScript · MUI · TanStack Query' },
         { label: 'back', value: 'Spring Boot 3 · Java 21 · MyBatis · Spring Security' },

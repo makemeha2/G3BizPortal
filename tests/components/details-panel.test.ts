@@ -37,6 +37,18 @@ describe('DetailsPanel', () => {
     expect(root.querySelector('.details-panel')?.text).toContain('설명 문단입니다.');
   });
 
+  test('description comes first, before the info table and screenshots', async () => {
+    const root = await render({
+      ...base,
+      screenshots: [{ src: '/shots/x/1.jpg', alt: 'one', width: 1280, height: 800 }],
+    });
+    const order = root
+      .querySelector('.details-body')!
+      .childNodes.filter((n) => 'classList' in n)
+      .map((n) => (n as unknown as { classList: { value: string[] } }).classList.value[0]);
+    expect(order).toEqual(['details-desc', 'details-info', 'details-shots']);
+  });
+
   test('shows status label', async () => {
     const root = await render(base);
     expect(root.querySelector('.details-info')?.text).toContain('archived');

@@ -471,7 +471,7 @@ h2 {
 
 .details-desc {
   white-space: pre-line;
-  margin-top: 8px;
+  margin: 0 0 12px;
 }
 
 @media (max-width: 720px) {
