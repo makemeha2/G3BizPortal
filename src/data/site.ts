@@ -14,7 +14,7 @@ export const site: Site = {
   ],
   now: {
     date: '2026-12-18',
-    text: 'TODO',
+    text: 'HeysoDiary를 기준으로 운영 비용절감을 극대화하기 위한 마이크로서비스 아키텍처를 설계 및 적용 진행 중입니다.',
   },
   contacts: [
     { label: 'github', url: 'https://github.com/makemeha2' },
