@@ -42,10 +42,10 @@ now: {
   repo: 'https://github.com/makemeha2/my-app', // 공개 저장소만. 없으면 지우세요 (GitHub 아이콘이 사라짐)
   status: 'running',            // 'running' | 'coming-soon' | 'archived'
   summary: '표에 보이는 한 줄 설명',
-  description: 'details 창 설명.\n줄바꿈은 \\n 으로.',
+  description: 'details(아래로 펼침)에 보이는 설명.\n줄바꿈은 \\n 으로.',
   since: '2026',                // 선택
   period: '2024 – 2025',        // 선택 (종료된 서비스의 운영 기간 등)
-  stack: [                      // details 창의 기술 스택. 없으면 지우세요
+  stack: [                      // details에 보이는 기술 스택. 없으면 지우세요
     { label: 'front', value: 'React 19 · TypeScript' },
     { label: 'infra', value: 'Cloudflare Pages' },
   ],

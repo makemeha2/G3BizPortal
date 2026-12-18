@@ -1,6 +1,7 @@
 ---
 import { STATUS_LABEL, type Service } from '../data/types';
 import Icon from './Icon.astro';
+import ServiceDetails from './ServiceDetails.astro';
 
 interface Props {
   services: Service[];
@@ -20,6 +21,7 @@ const { services } = Astro.props;
   <tbody>
     {
       services.map((s) => (
+        <>
         <tr data-service={s.id}>
           <td class="svc-name">
             {s.url ? (
@@ -48,12 +50,14 @@ const { services } = Astro.props;
               ) : (
                 <span class="icon-slot" />
               )}
-              <a class="details-link" href={`#${s.id}`} aria-label={`${s.name} details`} title="자세히 보기">
+              <a class="details-link" href={`#${s.id}`} aria-controls={s.id} aria-expanded="false" aria-label={`${s.name} details`} title="자세히 보기">
                 <Icon name="details" />
               </a>
             </span>
           </td>
         </tr>
+        <ServiceDetails service={s} />
+        </>
       ))
     }
   </tbody>

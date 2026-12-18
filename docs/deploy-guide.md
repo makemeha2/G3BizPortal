@@ -84,7 +84,7 @@ Cloudflare 문서의 "Redirect www to domain apex" 방식(Bulk Redirects)입니�
 
 - [ ] `https://g3biz.kr` 접속, 자물쇠(https) 표시
 - [ ] `https://www.g3biz.kr` → `https://g3biz.kr` 로 이동
-- [ ] `https://g3biz.kr/#orderfit` 링크가 details 창이 열린 채로 보임
+- [ ] `https://g3biz.kr/#orderfit` 링크로 들어가면 OrderFit 줄이 펼쳐진 채로 보임
 - [ ] 카카오톡·LinkedIn에 링크를 붙였을 때 미리보기(GGG 이미지) 표시
 - [ ] (메일을 쓰는 경우) 외부에서 보낸 메일이 정상 수신
 

@@ -65,7 +65,7 @@ h2 {
 /* ---------- page grid (desktop) ---------- */
 
 .page {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 18px 24px;
   display: grid;
@@ -145,7 +145,7 @@ h2 {
   width: 100%;
 }
 
-.services th {
+.services > thead > tr > th {
   text-align: left;
   font-size: 12px;
   font-weight: bold;
@@ -154,7 +154,7 @@ h2 {
   padding: 4px 10px 4px 0;
 }
 
-.services td {
+.services > tbody > tr > td {
   border-bottom: 1px solid var(--rule);
   padding: 6px 10px 6px 0;
   vertical-align: top;
@@ -206,8 +206,8 @@ h2 {
   display: block;
 }
 
-.services td:last-child,
-.services th:last-child {
+.services > tbody > tr > td:last-child,
+.services > thead > tr > th:last-child {
   padding-right: 0;
 }
 
@@ -320,7 +320,7 @@ h2 {
   }
 
   /* table → two-line rows */
-  .services thead {
+  .services > thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -329,15 +329,15 @@ h2 {
   }
 
   .services,
-  .services tbody {
+  .services > tbody {
     display: block;
   }
 
-  .services tbody {
+  .services > tbody {
     border-top: 2px solid var(--green);
   }
 
-  .services tr {
+  .services > tbody > tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
@@ -347,7 +347,7 @@ h2 {
     padding: 6px 0;
   }
 
-  .services td {
+  .services > tbody > tr > td {
     border: none;
     padding: 0;
   }
@@ -380,48 +380,46 @@ h2 {
   }
 }
 
-/* ---------- details panels (open via :target) ---------- */
+/* ---------- details: a row that opens right below its service ---------- */
 
-.details {
+/* No JS: the row opens through :target. With JS (html.js): by .open class only. */
+.services > tbody > tr.svc-more {
   display: none;
 }
 
-.details:target {
-  display: flex;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 32px 24px;
-  background: rgba(0, 0, 0, 0.35);
-  overflow-y: auto;
+.services > tbody > tr.svc-more:target {
+  display: var(--more-display, table-row);
 }
 
-.details-panel {
-  width: 100%;
-  max-width: 960px;
-  background: #fff;
-  border: 1px solid #888;
+.js .services > tbody > tr.svc-more:target {
+  display: none;
 }
 
-.details-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 2px solid var(--green);
-  padding: 8px 18px;
+.js .services > tbody > tr.svc-more.open {
+  display: var(--more-display, table-row);
 }
 
-.details-bar h2 {
-  margin: 0;
-  font-size: 15px;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.services > tbody > tr.is-open > td {
+  border-bottom-color: transparent;
 }
 
-.details-body {
-  padding: 14px 18px 18px;
+.services > tbody > tr.is-open .details-link {
+  background: #e8f4ec;
+}
+
+.services > tbody > tr.svc-more > td {
+  padding: 0 0 14px;
+}
+
+.more-box {
+  border-left: 3px solid var(--green);
+  background: #fafafa;
+  padding: 12px 16px 14px;
+}
+
+.details-desc {
+  white-space: pre-line;
+  margin: 0 0 12px;
 }
 
 .details-info {
@@ -453,13 +451,13 @@ h2 {
 .details-shots {
   display: flex;
   gap: 12px;
-  margin: 14px 0;
+  margin: 14px 0 0;
 }
 
 .details-shots a {
   flex: 1 1 0;
   min-width: 0;
-  max-width: calc(50% - 6px); /* one or two shots stay ~460px, three share the row */
+  max-width: calc(33.333% - 8px); /* three per row; one or two keep the same size */
 }
 
 .details-shots img {
@@ -469,21 +467,18 @@ h2 {
   border: 1px solid #ccc;
 }
 
-.details-desc {
-  white-space: pre-line;
-  margin: 0 0 12px;
-}
-
 @media (max-width: 720px) {
-  .details:target {
-    padding: 0;
-    background: #fff;
+  .services {
+    --more-display: block;
   }
 
-  .details-panel {
-    max-width: none;
-    min-height: 100%;
-    border: none;
+  .services > tbody > tr.svc-more > td {
+    display: block;
+    padding: 0 0 10px;
+  }
+
+  .more-box {
+    padding: 10px 12px 12px;
   }
 
   .details-shots {

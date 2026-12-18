@@ -5,16 +5,11 @@ interface Props {
   service: Service;
 }
 const { service: s } = Astro.props;
-const titleId = `${s.id}-title`;
 ---
 
-<section class="details" id={s.id} role="dialog" aria-modal="true" aria-labelledby={titleId}>
-  <div class="details-panel">
-    <div class="details-bar">
-      <h2 id={titleId}>{s.name}</h2>
-      <a class="details-close" href="#" aria-label="닫기">[close]</a>
-    </div>
-    <div class="details-body">
+<tr class="svc-more" id={s.id}>
+  <td colspan="4">
+    <div class="more-box" role="region" aria-label={`${s.name} details`}>
       <p class="details-desc">{s.description}</p>
       <table class="details-info">
         <tbody>
@@ -76,5 +71,5 @@ const titleId = `${s.id}-title`;
         )
       }
     </div>
-  </div>
-</section>
+  </td>
+</tr>

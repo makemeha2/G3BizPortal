@@ -4,14 +4,26 @@ import { loadBuiltPage } from './load';
 
 const root = loadBuiltPage();
 
-test('one details panel per service, ids match data order', () => {
-  expect(root.querySelectorAll('section.details').map((s) => s.id)).toEqual(site.services.map((s) => s.id));
+test('one expand row per service, right below its own row', () => {
+  for (const s of site.services) {
+    const row = root.querySelector(`tr[data-service="${s.id}"]`)!;
+    const next = row.nextElementSibling!;
+    expect(next.getAttribute('id'), s.id).toBe(s.id);
+    expect(next.classList.contains('svc-more'), s.id).toBe(true);
+  }
+  expect(root.querySelectorAll('tr.svc-more')).toHaveLength(site.services.length);
 });
 
-test('every details link points at an existing panel', () => {
+test('no popup dialogs remain', () => {
+  expect(root.querySelectorAll('section.details, [role=dialog]')).toHaveLength(0);
+});
+
+test('every details link controls its expand row and starts collapsed', () => {
   for (const a of root.querySelectorAll('a.details-link')) {
     const id = a.getAttribute('href')!.slice(1);
-    expect(root.querySelector(`section.details#${id}`), id).not.toBeNull();
+    expect(a.getAttribute('aria-controls'), id).toBe(id);
+    expect(a.getAttribute('aria-expanded'), id).toBe('false');
+    expect(root.querySelector(`tr.svc-more#${id}`), id).not.toBeNull();
   }
 });
 

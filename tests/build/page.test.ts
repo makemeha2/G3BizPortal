@@ -94,12 +94,12 @@ describe('page content', () => {
   });
 });
 
-test('long unbroken names, summaries and panel titles wrap instead of overflowing', () => {
+test('long unbroken names and summaries wrap instead of overflowing', () => {
   const css = readdirSync('dist/_astro')
     .filter((f) => f.endsWith('.css'))
     .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
     .join('');
-  for (const sel of ['.svc-name', '.svc-summary', '.details-bar h2']) {
+  for (const sel of ['.svc-name', '.svc-summary']) {
     const rules = css.match(new RegExp(`[^}]*${sel.replace('.', '\\.')}[^{]*\\{[^}]*\\}`, 'g')) ?? [];
     expect(rules.some((r) => /overflow-wrap:\s*anywhere/.test(r)), sel).toBe(true);
   }
@@ -119,10 +119,16 @@ test('Nanum Gothic is self-hosted and used as the body font', () => {
   expect(css).toMatch(/--font:\s*["']?Nanum Gothic/);
 });
 
-test('details panel is wide on desktop (960px)', () => {
-  expect(builtCss()).toMatch(/\.details-panel\{[^}]*max-width:960px/);
+test('page is wide on desktop (1200px)', () => {
+  expect(builtCss()).toMatch(/\.page\{[^}]*max-width:1200px/);
 });
 
-test('a lone screenshot is capped at half the panel width on desktop', () => {
-  expect(builtCss()).toMatch(/\.details-shots a\{[^}]*max-width:calc\(50% - 6px\)/);
+test('screenshots share one row, at most a third of the width each', () => {
+  expect(builtCss()).toMatch(/\.details-shots a\{[^}]*max-width:calc\(33\.333% - 8px\)/);
+});
+
+test('expand rows are hidden until opened', () => {
+  const css = builtCss();
+  expect(css).toMatch(/\.services>tbody>tr\.svc-more\{display:none\}/);
+  expect(css).toMatch(/\.js \.services>tbody>tr\.svc-more\.open\{/);
 });

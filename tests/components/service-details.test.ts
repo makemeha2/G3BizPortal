@@ -1,7 +1,7 @@
 import { experimental_AstroContainer } from 'astro/container';
 import { parse } from 'node-html-parser';
 import { describe, expect, test } from 'vitest';
-import DetailsPanel from '../../src/components/DetailsPanel.astro';
+import ServiceDetails from '../../src/components/ServiceDetails.astro';
 import type { Service } from '../../src/data/types';
 
 const base: Service = {
@@ -15,26 +15,28 @@ const base: Service = {
 
 async function render(service: Service) {
   const container = await experimental_AstroContainer.create();
-  const html = await container.renderToString(DetailsPanel, { props: { service }, partial: true });
+  const html = await container.renderToString(ServiceDetails, { props: { service }, partial: true });
   return parse(html);
 }
 
 const rowLabels = (root: ReturnType<typeof parse>) =>
   root.querySelectorAll('.details-info th').map((th) => th.text.trim());
 
-describe('DetailsPanel', () => {
-  test('is a labelled dialog section with the service id', async () => {
+describe('ServiceDetails', () => {
+  test('is a hidden expand row spanning the table, id = service id', async () => {
     const root = await render(base);
-    const section = root.querySelector('section.details#x')!;
-    expect(section.getAttribute('role')).toBe('dialog');
-    const labelId = section.getAttribute('aria-labelledby')!;
-    expect(root.querySelector(`#${labelId}`)?.text).toContain('X Service');
+    const row = root.querySelector('tr.svc-more#x')!;
+    expect(row).not.toBeNull();
+    expect(row.querySelector('td')?.getAttribute('colspan')).toBe('4');
+    expect(root.querySelector('.more-box')?.getAttribute('role')).toBe('region');
+    expect(root.querySelector('.more-box')?.getAttribute('aria-label')).toContain('X Service');
+    expect(root.querySelector('[role=dialog]')).toBeNull();
+    expect(root.querySelector('.details-close')).toBeNull();
   });
 
-  test('has a close link to # and the description', async () => {
+  test('shows the description', async () => {
     const root = await render(base);
-    expect(root.querySelector('a.details-close')?.getAttribute('href')).toBe('#');
-    expect(root.querySelector('.details-panel')?.text).toContain('설명 문단입니다.');
+    expect(root.querySelector('.more-box')?.text).toContain('설명 문단입니다.');
   });
 
   test('description comes first, before the info table and screenshots', async () => {
@@ -43,7 +45,7 @@ describe('DetailsPanel', () => {
       screenshots: [{ src: '/shots/x/1.jpg', alt: 'one', width: 1280, height: 800 }],
     });
     const order = root
-      .querySelector('.details-body')!
+      .querySelector('.more-box')!
       .childNodes.filter((n) => 'classList' in n)
       .map((n) => (n as unknown as { classList: { value: string[] } }).classList.value[0]);
     expect(order).toEqual(['details-desc', 'details-info', 'details-shots']);
