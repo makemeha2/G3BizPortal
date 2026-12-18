@@ -94,7 +94,11 @@ export const site: Site = {
         { label: 'data', value: 'SQLite (기기 안 저장)' },
         { label: 'target', value: 'Android (Google Play)' },
       ],
-      screenshots: [],
+      screenshots: [
+        { src: '/shots/ddeom/1.jpg', alt: '오늘 화면: 하루 루틴을 시간순으로 보여주는 목록', width: 540, height: 1200 },
+        { src: '/shots/ddeom/2.jpg', alt: '디데이 목록 화면 (개인 일정은 가림 처리)', width: 540, height: 1200 },
+        { src: '/shots/ddeom/3.jpg', alt: 'ToDo 화면: 그룹별 할 일 목록', width: 540, height: 1200 },
+      ],
     },
     {
       id: 'heysodiary',
@@ -114,7 +118,9 @@ export const site: Site = {
         { label: 'ai', value: 'OpenAI API · Clude API' },
       ],
       screenshots: [
-        { src: '/shots/heysodiary/1.jpg', alt: 'HeysoDiary 첫 화면: 오늘 하루를 기록해 보세요', width: 1280, height: 800 },
+        { src: '/shots/heysodiary/1.jpg', alt: '일기 화면: 감정 선택, 일기 본문, AI 코멘트 (내용은 가림 처리)', width: 1280, height: 793 },
+        { src: '/shots/heysodiary/2.jpg', alt: '일기 설정 화면: AI 피드백 말투와 스타일 선택', width: 1280, height: 790 },
+        { src: '/shots/heysodiary/3.jpg', alt: '관리자 화면: 사용자별 성향 프로필 (사용자 정보는 가림 처리)', width: 1280, height: 775 },
       ],
     },
   ],
