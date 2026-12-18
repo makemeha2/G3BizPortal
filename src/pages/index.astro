@@ -1,16 +1,38 @@
 ---
+import Base from '../layouts/Base.astro';
+import Contacts from '../components/Contacts.astro';
+import ServiceTable from '../components/ServiceTable.astro';
+import { site } from '../data/site';
 ---
 
-<html lang="ko">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>GGG — Greater Good Grove</title>
-	</head>
-	<body>
-		<h1>GGG — Greater Good Grove</h1>
-	</body>
-</html>
+<Base title={site.title} description={site.tagline}>
+  <div class="page">
+    <header class="head">
+      <h1><span class="logo-inline">GGG</span><span class="title-dash"> — </span>Greater Good Grove</h1>
+      <p class="tagline">{site.tagline}</p>
+    </header>
+
+    <div class="side-logo" aria-hidden="true">GGG</div>
+
+    <Contacts contacts={site.contacts} />
+
+    <main class="body">
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">services</h2>
+        <ServiceTable services={site.services} />
+      </section>
+
+      <section id="now" aria-labelledby="now-heading">
+        <h2 id="now-heading">now</h2>
+        <p><time datetime={site.now.date} class="dim">{site.now.date}</time> {site.now.text}</p>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">about</h2>
+        <p>{site.about.map((line, i) => (i === 0 ? line : [<br />, line]))}</p>
+      </section>
+    </main>
+
+    <footer class="foot dim">g3biz.kr</footer>
+  </div>
+</Base>

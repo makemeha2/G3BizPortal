@@ -1,0 +1,345 @@
+/* g3biz.kr — nginx.org-style, deliberately plain. No web fonts, no transitions. */
+
+:root {
+  --green: #094;
+  --rule: #ddd;
+  --dim: #777;
+  --font: Verdana, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --logo-font: Georgia, 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+p {
+  margin: 4px 0;
+}
+
+h1 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 13px;
+  margin: 16px 0 6px;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- page grid (desktop) ---------- */
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'head     logo'
+    'body     contacts'
+    'body     foot';
+  column-gap: 28px;
+}
+
+.head {
+  grid-area: head;
+}
+
+.side-logo {
+  grid-area: logo;
+}
+
+.contacts {
+  grid-area: contacts;
+}
+
+.body {
+  grid-area: body;
+}
+
+.foot {
+  grid-area: foot;
+}
+
+.side-logo,
+.contacts,
+.foot {
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+}
+
+.side-logo {
+  font-family: var(--logo-font);
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--green);
+  line-height: 1.2;
+  padding-bottom: 8px;
+}
+
+.logo-inline {
+  /* desktop: plain part of the h1 text */
+}
+
+.contacts h2 {
+  font-size: 12px;
+  margin: 0 0 2px;
+}
+
+.contacts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contacts li {
+  margin: 2px 0;
+}
+
+.foot {
+  padding-top: 14px;
+}
+
+/* ---------- services table (가로선형) ---------- */
+
+.services {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.services th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: bold;
+  border-top: 2px solid var(--green);
+  border-bottom: 1px solid var(--green);
+  padding: 4px 10px 4px 0;
+}
+
+.services td {
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 10px 6px 0;
+  vertical-align: top;
+}
+
+.svc-name {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.svc-status {
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.svc-details {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.services td:last-child,
+.services th:last-child {
+  padding-right: 0;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 720px) {
+  body {
+    font-size: 13px;
+  }
+
+  .page {
+    padding: 14px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .head h1,
+  .tagline,
+  .contacts,
+  .body,
+  .foot {
+    grid-area: auto;
+    grid-column: 1;
+  }
+
+  .side-logo {
+    display: none;
+  }
+
+  .side-logo,
+  .contacts,
+  .foot {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .logo-inline {
+    font-family: var(--logo-font);
+    font-size: 24px;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+
+  .title-dash {
+    display: none;
+  }
+
+  /* tagline moves below the contact line */
+  .head {
+    display: contents;
+  }
+
+  .head h1 {
+    grid-row: 1;
+  }
+
+  .contacts {
+    grid-row: 2;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 4px 0;
+    margin: 6px 0 8px;
+    font-size: 12px;
+  }
+
+  .tagline {
+    grid-row: 3;
+  }
+
+  .body {
+    grid-row: 4;
+  }
+
+  .foot {
+    grid-row: 5;
+    border-top: 1px solid var(--rule);
+    margin-top: 12px;
+    padding-top: 6px;
+    font-size: 11px;
+  }
+
+  .contacts h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .contacts ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .contacts li {
+    margin: 0;
+  }
+
+  .contacts li + li::before {
+    content: '\00a0·\00a0';
+    color: var(--dim);
+  }
+
+  /* table → two-line rows */
+  .services thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .services,
+  .services tbody {
+    display: block;
+  }
+
+  .services tbody {
+    border-top: 2px solid var(--green);
+  }
+
+  .services tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'name status details'
+      'desc desc   desc';
+    border-bottom: 1px solid var(--rule);
+    padding: 6px 0;
+  }
+
+  .services td {
+    border: none;
+    padding: 0;
+  }
+
+  .svc-name {
+    grid-area: name;
+    white-space: normal;
+  }
+
+  .svc-status {
+    grid-area: status;
+  }
+
+  .svc-details {
+    grid-area: details;
+  }
+
+  .svc-details::before {
+    content: '\00a0·\00a0';
+    color: var(--dim);
+  }
+
+  .svc-summary {
+    grid-area: desc;
+  }
+}

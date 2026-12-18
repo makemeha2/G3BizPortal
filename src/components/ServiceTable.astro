@@ -1,0 +1,43 @@
+---
+import { STATUS_LABEL, type Service } from '../data/types';
+
+interface Props {
+  services: Service[];
+}
+const { services } = Astro.props;
+---
+
+<table class="services">
+  <thead>
+    <tr>
+      <th scope="col">name</th>
+      <th scope="col">description</th>
+      <th scope="col">status</th>
+      <th scope="col"><span class="visually-hidden">details</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      services.map((s) => (
+        <tr data-service={s.id}>
+          <td class="svc-name">
+            {s.url ? (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            ) : (
+              s.name
+            )}
+          </td>
+          <td class="svc-summary">{s.summary}</td>
+          <td class="svc-status">{STATUS_LABEL[s.status]}</td>
+          <td class="svc-details">
+            <a class="details-link" href={`#${s.id}`} aria-label={`${s.name} details`}>
+              details
+            </a>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

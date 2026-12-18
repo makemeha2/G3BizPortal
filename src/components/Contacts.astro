@@ -1,0 +1,29 @@
+---
+import type { Contact } from '../data/types';
+
+interface Props {
+  contacts: Contact[];
+}
+const { contacts } = Astro.props;
+---
+
+<nav class="contacts" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">contact</h2>
+  <ul>
+    {
+      contacts.map((c) =>
+        c.url.startsWith('https://') ? (
+          <li>
+            <a href={c.url} target="_blank" rel="noopener noreferrer">
+              {c.label}
+            </a>
+          </li>
+        ) : (
+          <li>
+            <a href={c.url}>{c.label}</a>
+          </li>
+        ),
+      )
+    }
+  </ul>
+</nav>
