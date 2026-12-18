@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Contacts from '../components/Contacts.astro';
 import ServiceTable from '../components/ServiceTable.astro';
+import DetailsPanel from '../components/DetailsPanel.astro';
 import { site } from '../data/site';
 ---
 
@@ -35,4 +36,11 @@ import { site } from '../data/site';
 
     <footer class="foot dim">g3biz.kr</footer>
   </div>
+
+  {site.services.map((service) => <DetailsPanel service={service} />)}
+
+  <script>
+    import { initDetails } from '../scripts/details';
+    initDetails(document);
+  </script>
 </Base>

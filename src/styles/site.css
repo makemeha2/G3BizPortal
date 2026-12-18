@@ -343,3 +343,107 @@ h2 {
     grid-area: desc;
   }
 }
+
+/* ---------- details panels (open via :target) ---------- */
+
+.details {
+  display: none;
+}
+
+.details:target {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 24px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+}
+
+.details-panel {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border: 1px solid #888;
+}
+
+.details-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--green);
+  padding: 6px 12px;
+}
+
+.details-bar h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.details-body {
+  padding: 10px 12px 12px;
+}
+
+.details-info {
+  border-collapse: collapse;
+}
+
+.details-info th {
+  text-align: left;
+  font-weight: normal;
+  color: var(--dim);
+  padding: 1px 12px 1px 0;
+  vertical-align: top;
+}
+
+.details-info td {
+  padding: 1px 0;
+}
+
+.details-shots {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.details-shots a {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.details-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ccc;
+}
+
+.details-desc {
+  white-space: pre-line;
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .details:target {
+    padding: 0;
+    background: #fff;
+  }
+
+  .details-panel {
+    max-width: none;
+    min-height: 100%;
+    border: none;
+  }
+
+  .details-shots {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .details-shots a {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+}
