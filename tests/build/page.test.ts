@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { site } from '../../src/data/site';
 import { STATUS_LABEL } from '../../src/data/types';
@@ -54,4 +55,15 @@ describe('page content', () => {
     expect(root.querySelector('meta[property="og:title"]')).not.toBeNull();
     expect(root.querySelector('link[rel=icon]')).not.toBeNull();
   });
+});
+
+test('long unbroken names, summaries and panel titles wrap instead of overflowing', () => {
+  const css = readdirSync('dist/_astro')
+    .filter((f) => f.endsWith('.css'))
+    .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
+    .join('');
+  for (const sel of ['.svc-name', '.svc-summary', '.details-bar h2']) {
+    const rules = css.match(new RegExp(`[^}]*${sel.replace('.', '\\.')}[^{]*\\{[^}]*\\}`, 'g')) ?? [];
+    expect(rules.some((r) => /overflow-wrap:\s*anywhere/.test(r)), sel).toBe(true);
+  }
 });

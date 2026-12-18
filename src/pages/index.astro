@@ -3,7 +3,12 @@ import Base from '../layouts/Base.astro';
 import Contacts from '../components/Contacts.astro';
 import ServiceTable from '../components/ServiceTable.astro';
 import DetailsPanel from '../components/DetailsPanel.astro';
+import { existsSync } from 'node:fs';
 import { site } from '../data/site';
+import { assertValidSite } from '../data/validate';
+
+// Fail the build (and the Cloudflare Pages deploy) on bad data instead of shipping it.
+assertValidSite(site, (src) => existsSync(`public${src}`));
 ---
 
 <Base title={site.title} description={site.tagline}>

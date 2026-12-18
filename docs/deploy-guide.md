@@ -30,13 +30,15 @@
    | Build output directory | `dist` |
 
    Node 버전은 저장소의 `.node-version`(26) 파일로 자동 지정됩니다.
+   빌드가 Node 버전 문제로 실패하면 **Settings → Variables and Secrets** 에 `NODE_VERSION` = `24` 를 넣고 다시 배포하세요 (Astro 7은 22.23.4 이상이면 됩니다).
+   `src/data/site.ts` 에 오타·빠진 스크린샷 파일이 있으면 빌드가 실패하고, 로그에 무엇이 문제인지 나옵니다.
 4. **Save and Deploy**. 몇 분 뒤 `https://<프로젝트명>.pages.dev` 주소가 생깁니다.
 
 ## 3. pages.dev 주소에서 확인 — 여기서 멈춤 지점
 
 - [ ] PC와 휴대폰에서 화면 확인
 - [ ] 각 `details` 열어 보기
-- [ ] `git grep -n TODO src/data` 결과에 **연락처 TODO가 없음** (남아 있으면 채우고 push 후 다시 확인)
+- [ ] `git grep -n TODO src/data` 결과에 **TODO가 없음** — 특히 연락처와 '지금 하는 일'(now). 남아 있으면 채우고 push 후 다시 확인
 
 모두 확인되면 4단계로 갑니다.
 

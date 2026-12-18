@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Service, Site } from '../../src/data/types';
-import { validateSite } from '../../src/data/validate';
+import { assertValidSite, validateSite } from '../../src/data/validate';
 import { site } from '../../src/data/site';
 
 function svc(over: Partial<Service> = {}): Service {
@@ -81,8 +81,37 @@ describe('validateSite', () => {
     expect(errorsFor(siteWith({ now: { date: '2026.12.18', text: 'x' } }))).toContain('now.date');
   });
 
+  test('rejects unknown service keys (typos like ulr)', () => {
+    const typo = { ...svc(), ulr: 'https://x.example' } as unknown as Service;
+    expect(errorsFor(siteWith({ services: [typo] }))).toContain('unknown key "ulr"');
+  });
+
+  test('rejects unknown site keys', () => {
+    const typo = { ...siteWith(), contcts: [] } as unknown as Site;
+    expect(errorsFor(typo)).toContain('unknown key "contcts"');
+  });
+
+  test('rejects invalid status', () => {
+    const bad = svc({ status: 'archivd' as Service['status'] });
+    expect(errorsFor(siteWith({ services: [bad] }))).toContain('invalid status');
+  });
+
   test('rejects empty summary', () => {
     expect(errorsFor(siteWith({ services: [svc({ summary: '  ' })] }))).toContain('summary');
+  });
+});
+
+describe('assertValidSite', () => {
+  test('passes for valid data with existing files', () => {
+    expect(() => assertValidSite(siteWith(), () => true)).not.toThrow();
+  });
+
+  test('throws listing validation errors', () => {
+    expect(() => assertValidSite(siteWith({ now: { date: 'x', text: '' } }), () => true)).toThrow(/now\.date/);
+  });
+
+  test('throws when a screenshot file is missing', () => {
+    expect(() => assertValidSite(siteWith(), () => false)).toThrow(/missing screenshot file/);
   });
 });
 

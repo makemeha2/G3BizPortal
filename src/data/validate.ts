@@ -1,4 +1,14 @@
-import type { Site } from './types';
+import { STATUS_LABEL, type Site } from './types';
+
+const SITE_KEYS = ['title', 'tagline', 'about', 'now', 'contacts', 'services'];
+const SERVICE_KEYS = ['id', 'name', 'url', 'status', 'summary', 'description', 'since', 'period', 'screenshots'];
+const SHOT_KEYS = ['src', 'alt', 'width', 'height'];
+
+function unknownKeys(obj: object, allowed: string[], where: string): string[] {
+  return Object.keys(obj)
+    .filter((k) => !allowed.includes(k))
+    .map((k) => `${where}: unknown key "${k}" (typo?)`);
+}
 
 const ID_RE = /^[a-z0-9-]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -10,6 +20,7 @@ export function validateSite(site: Site): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
 
+  errors.push(...unknownKeys(site, SITE_KEYS, 'site'));
   if (!DATE_RE.test(site.now.date)) errors.push(`now.date must be YYYY-MM-DD: "${site.now.date}"`);
 
   for (const c of site.contacts) {
@@ -19,6 +30,8 @@ export function validateSite(site: Site): string[] {
   }
 
   for (const s of site.services) {
+    errors.push(...unknownKeys(s, SERVICE_KEYS, s.id));
+    if (!Object.hasOwn(STATUS_LABEL, s.status)) errors.push(`${s.id}: invalid status "${s.status}"`);
     if (seen.has(s.id)) errors.push(`duplicate id: "${s.id}"`);
     seen.add(s.id);
     if (!ID_RE.test(s.id)) errors.push(`invalid id (use a-z, 0-9, -): "${s.id}"`);
@@ -26,6 +39,7 @@ export function validateSite(site: Site): string[] {
     if (s.url !== undefined && !s.url.startsWith('https://')) errors.push(`${s.id}: url must be https: "${s.url}"`);
     if (s.screenshots.length > 3) errors.push(`${s.id}: at most 3 screenshots (has ${s.screenshots.length})`);
     for (const shot of s.screenshots) {
+      errors.push(...unknownKeys(shot, SHOT_KEYS, `${s.id} screenshot`));
       if (!shot.src.startsWith(`/shots/${s.id}/`)) {
         errors.push(`${s.id}: screenshot path must start with /shots/${s.id}/: "${shot.src}"`);
       }
@@ -36,4 +50,21 @@ export function validateSite(site: Site): string[] {
     }
   }
   return errors;
+}
+
+/**
+ * Build guard: throws if the data is invalid or a screenshot file is missing,
+ * so a bad edit fails the Cloudflare Pages build instead of shipping silently.
+ * `fileExists` receives the screenshot src (e.g. "/shots/orderfit/1.jpg").
+ */
+export function assertValidSite(site: Site, fileExists: (src: string) => boolean): void {
+  const errors = validateSite(site);
+  for (const s of site.services) {
+    for (const shot of s.screenshots) {
+      if (!fileExists(shot.src)) errors.push(`${s.id}: missing screenshot file public${shot.src}`);
+    }
+  }
+  if (errors.length > 0) {
+    throw new Error(`src/data/site.ts has problems:\n- ${errors.join('\n- ')}`);
+  }
 }
