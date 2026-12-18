@@ -28,7 +28,7 @@ export const site: Site = {
       name: 'OrderFit',
       url: 'https://orderfit.biz',
       status: 'running',
-      summary: '수·발주 시스템없이 문자 등으로 주문받는 도매업의 수작업을 줄이기 위해 만든 AI 자동화 주문 매칭 서비스 입니다.',
+      summary: '수·발주 시스템없이 문자 등으로 주문받는 도매업을 하시는 분들을 위해 만든 AI 자동화 주문 매칭 서비스 입니다. 받은 주문을 전산에 옮겨적는 수작업에 고통받고 있었다면 무료로 사용해보세요.',
       description:
         '도매업체 영업담당자가 거래처에서 카톡·문자로 받은 주문을 붙여 넣으면, AI가 회사 품목코드를 찾아 수량·단위와 함께 정리합니다.\n' +
         '본사는 검수한 주문을 쓰던 ERP 업로드 양식 그대로 엑셀로 내려받습니다.\n' +
@@ -38,7 +38,7 @@ export const site: Site = {
         { label: 'back', value: 'Spring Boot 3 · Java 21 · MyBatis · Spring Security' },
         { label: 'data', value: 'MariaDB · Redis · Flyway' },
         { label: 'infra', value: 'Azure VM · Docker Compose · Caddy · Bicep' },
-        { label: 'ai', value: 'OpenAI API · Azure Document Intelligence' },
+        { label: 'ai', value: 'Grok API · OpenAI API · Azure Document Intelligence' },
       ],
       screenshots: [
         { src: '/shots/orderfit/1.jpg', alt: 'OrderFit 소개 첫 화면: 문자 주문이 ERP 엑셀로 바뀌는 예시', width: 1280, height: 810 },
@@ -51,7 +51,7 @@ export const site: Site = {
       name: 'OrderFit Blog',
       url: 'https://blog.orderfit.biz',
       status: 'running',
-      summary: 'AI 코딩 에이전트와 혼자 만드는 개발기.',
+      summary: 'AI 코딩 에이전트와 함께 개발을 하며 경험하고 기억하고 싶은 것을 기록하고 있습니다.',
       description:
         'OrderFit을 AI 코딩 에이전트와 함께 혼자 만들며 내린 결정과 시행착오를 기록하는 블로그입니다.\n' +
         '설계 문서 작성, Git·CI 정책, 에이전트 지침서(AGENTS.md) 같은 1인 개발 회고를 씁니다.',
@@ -69,10 +69,10 @@ export const site: Site = {
       url: 'https://heyso-minigames.pages.dev',
       repo: 'https://github.com/makemeha2/HeysoMiniGames',
       status: 'running',
-      summary: '오목·리버시·스도쿠 등 브라우저에서 바로 하는 미니게임 모음.',
+      summary: '아이와 함께 즐길 수 있는 아이에 두뇌자극에 도움이 되는 게임들을 직접 골라서 만들었습니다.',
       description:
         '둘이서 하는 오목·리버시·기억력 카드·벽바둑·일색오목과 혼자 하는 스도쿠를 모은 브라우저 게임 사이트입니다.\n' +
-        '설치 없이 한 화면에서 번갈아 두며 놀 수 있습니다.',
+        '설치 없이 한 화면에서 번갈아 두며 놀 수 있으며 게임기록은 브라우저에 저장됩니다.',
       stack: [
         { label: 'front', value: 'React 19 · TypeScript · Vite · PWA' },
         { label: 'infra', value: 'Cloudflare Pages' },
@@ -85,10 +85,10 @@ export const site: Site = {
       id: 'ddeom',
       name: '띄엄',
       status: 'coming-soon',
-      summary: '하루 루틴과 알림, 일기를 한 곳에. 안드로이드 앱.',
+      summary: '갓생의 강박없이 편하게 쓰는 루틴, 일기, 디데이 등 일상의 소소한 기록, 띄엄띄엄 써도 됩니다.',
       description:
-        '요일별 하루 루틴을 만들고, 항목마다 정해진 시각에 알림을 받는 안드로이드 앱입니다.\n' +
-        '오늘 할 일을 체크하고, 같은 앱에서 그날의 일기도 씁니다. 데이터는 로그인 없이 폰 안에만 저장합니다.',
+        '내 정보가 외부로 노출될까 걱정할 필요없습니다. 인터넷 없이도 편하게 쓸 수 있습니다. 내 폰에만 저장되는 나만의 기록!\n' +
+        '하루 루틴을 만들어 체크하고, 기분에 따라 일기도 씁니다. 부담없이 편하게 사용하는게 목적입니다',
       stack: [
         { label: 'app', value: 'Expo · React Native · TypeScript' },
         { label: 'data', value: 'SQLite (기기 안 저장)' },
@@ -100,19 +100,22 @@ export const site: Site = {
       id: 'heysodiary',
       name: 'HeysoDiary',
       status: 'archived',
-      summary: 'AI가 피드백하고 다듬어 주는 일기장 웹서비스.',
+      summary: '일기를 쓰면 나를 잘 이해하는 나만의 AI가 친구가 되어 힘이 되어줍니다.',
       description:
-        '매일 쓴 일기에 AI가 피드백을 남기고, 문장을 다듬고, 일기에 대해 대화할 수 있던 일기장 웹서비스입니다.\n' +
-        'React 프론트엔드와 Spring Boot 백엔드, Docker 배포까지 혼자 만들었습니다.',
-      period: 'TODO',
+        '일기를 쓰면 AI가 나의 사건 · 관계 · 감정을 추론하여 DB에 축적하고 매일 기억을 정리하여 나를 알아가게 됩니다.\n' + 
+        '기억을 토대로 AI 친구가 피드백을 남기고, 문장을 다듬어주고, 일기에 대해 대화할 수 있던 일기장 웹서비스입니다.\n' +
+        '더 안심하고 쓸 수 있는 내장형 AI와 함께 대화로 일기를 완성해나가는 HeysoDiary V2를 기획중에 있습니다.',
+      period: '2025-08 ~ 2026-05',
       stack: [
         { label: 'front', value: 'React 18 · Vite · Tailwind CSS · Zustand' },
         { label: 'back', value: 'Spring Boot 3 · Java 17 · Spring Security (JWT)' },
         { label: 'data', value: 'MariaDB' },
         { label: 'infra', value: 'Docker Compose · Nginx' },
-        { label: 'ai', value: 'OpenAI API · Google 로그인' },
+        { label: 'ai', value: 'OpenAI API · Clude API' },
       ],
-      screenshots: [],
+      screenshots: [
+        { src: '/shots/heysodiary/1.jpg', alt: 'HeysoDiary 첫 화면: 오늘 하루를 기록해 보세요', width: 1280, height: 800 },
+      ],
     },
   ],
 };
