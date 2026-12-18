@@ -29,8 +29,14 @@ export const site: Site = {
       url: 'https://orderfit.biz',
       status: 'running',
       summary: '카톡·문자로 받은 도매 주문을 ERP 엑셀로 바꿔줍니다.',
-      description: 'TODO',
-      screenshots: [],
+      description:
+        '도매업체 영업담당자가 거래처에서 카톡·문자로 받은 주문을 붙여 넣으면, AI가 회사 품목코드를 찾아 수량·단위와 함께 정리합니다.\n' +
+        '본사는 검수한 주문을 쓰던 ERP 업로드 양식 그대로 엑셀로 내려받습니다. 거래처에는 아무것도 바꾸라고 하지 않는 것이 원칙입니다.',
+      screenshots: [
+        { src: '/shots/orderfit/1.jpg', alt: 'OrderFit 소개 첫 화면: 문자 주문이 ERP 엑셀로 바뀌는 예시', width: 1280, height: 810 },
+        { src: '/shots/orderfit/2.jpg', alt: '영업담당자용 휴대폰 주문 등록 화면', width: 1280, height: 810 },
+        { src: '/shots/orderfit/3.jpg', alt: '본사 대시보드 화면', width: 1280, height: 810 },
+      ],
     },
     {
       id: 'orderfit-blog',
@@ -38,24 +44,34 @@ export const site: Site = {
       url: 'https://blog.orderfit.biz',
       status: 'running',
       summary: 'AI 코딩 에이전트와 혼자 만드는 개발기.',
-      description: 'TODO',
-      screenshots: [],
+      description:
+        'OrderFit을 AI 코딩 에이전트와 함께 혼자 만들며 내린 결정과 시행착오를 기록하는 블로그입니다.\n' +
+        '설계 문서 작성, Git·CI 정책, 에이전트 지침서(AGENTS.md) 같은 1인 개발 회고를 씁니다.',
+      screenshots: [
+        { src: '/shots/orderfit-blog/1.jpg', alt: 'OrderFit 블로그 글 목록', width: 1280, height: 810 },
+      ],
     },
     {
       id: 'heyso-minigames',
       name: 'heyso-minigames',
       url: 'https://heyso-minigames.pages.dev',
       status: 'running',
-      summary: 'TODO',
-      description: 'TODO',
-      screenshots: [],
+      summary: '오목·리버시·스도쿠 등 브라우저에서 바로 하는 미니게임 모음.',
+      description:
+        '둘이서 하는 오목·리버시·기억력 카드·벽바둑·일색오목과 혼자 하는 스도쿠를 모은 브라우저 게임 사이트입니다.\n' +
+        '설치 없이 한 화면에서 번갈아 두며 놀 수 있습니다.',
+      screenshots: [
+        { src: '/shots/heyso-minigames/1.jpg', alt: '돼지 캐릭터 돌로 두는 오목 게임 화면', width: 1280, height: 800 },
+      ],
     },
     {
       id: 'ddeom',
       name: '띄엄',
       status: 'coming-soon',
       summary: '하루 루틴과 알림, 일기를 한 곳에. 안드로이드 앱.',
-      description: 'TODO',
+      description:
+        '요일별 하루 루틴을 만들고, 항목마다 정해진 시각에 알림을 받는 안드로이드 앱입니다.\n' +
+        '오늘 할 일을 체크하고, 같은 앱에서 그날의 일기도 씁니다. 데이터는 로그인 없이 폰 안에만 저장합니다.',
       screenshots: [],
     },
     {
@@ -63,7 +79,10 @@ export const site: Site = {
       name: 'HeysoDiary',
       status: 'archived',
       summary: 'AI가 피드백하고 다듬어 주는 일기장 웹서비스.',
-      description: 'TODO',
+      description:
+        '매일 쓴 일기에 AI가 피드백을 남기고, 문장을 다듬고, 일기에 대해 대화할 수 있던 일기장 웹서비스입니다.\n' +
+        'React 프론트엔드와 Spring Boot 백엔드, Docker 배포까지 혼자 만들었습니다.',
+      period: 'TODO',
       screenshots: [],
     },
   ],
