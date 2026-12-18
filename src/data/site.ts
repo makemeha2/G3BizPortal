@@ -18,9 +18,9 @@ export const site: Site = {
   },
   contacts: [
     { label: 'github', url: 'https://github.com/makemeha2' },
-    { label: 'kakaotalk', url: 'https://example.com/TODO-kakaotalk' },
-    { label: 'linkedin', url: 'https://example.com/TODO-linkedin' },
-    { label: 'e-mail', url: 'mailto:TODO@example.com' },
+    { label: 'kakaotalk', url: 'https://pf.kakao.com/_xbzXNX/chat' },
+    // { label: 'linkedin', url: 'https://example.com/TODO-linkedin' },
+    { label: 'e-mail', url: 'mailto:makemeha2@gmail.com' },
   ],
   services: [
     {
@@ -115,7 +115,7 @@ export const site: Site = {
         { label: 'back', value: 'Spring Boot 3 · Java 17 · Spring Security (JWT)' },
         { label: 'data', value: 'MariaDB' },
         { label: 'infra', value: 'Docker Compose · Nginx' },
-        { label: 'ai', value: 'OpenAI API · Clude API' },
+        { label: 'ai', value: 'OpenAI API · Claude API' },
       ],
       screenshots: [
         { src: '/shots/heysodiary/1.jpg', alt: '일기 화면: 감정 선택, 일기 본문, AI 코멘트 (내용은 가림 처리)', width: 1280, height: 793 },
