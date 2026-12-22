@@ -1,0 +1,34 @@
+---
+import { drawPlant, PLANT_H, PLANT_W, plantKind } from '../art/plants';
+import { sceneTile } from '../art/scene';
+import { STATUS_LABEL, type Service } from '../data/types';
+
+interface Props {
+  services: Service[];
+}
+const { services } = Astro.props;
+
+// Rows are 79 art pixels at 3× on desktop and 99 at 2× on mobile; site.css sets the same heights.
+const tiles = [
+  `--tile-desktop: url(${sceneTile(79, 20).toDataUri()})`,
+  `--tile-mobile: url(${sceneTile(99, 31).toDataUri()})`,
+  `--cols-desktop: ${Math.min(services.length, 8)}`,
+  `--cols-mobile: ${Math.min(services.length, 5)}`,
+].join('; ');
+---
+
+<nav class:list={['grove', { 'is-dense': services.length > 5 }]} aria-label="서비스 숲" style={tiles}>
+  <div class="plants wrap">
+    {
+      services.map((s) => (
+        <a class="plant" href={`#${s.id}`} data-toggle={s.id} aria-controls={s.id} aria-expanded="false">
+          <img src={drawPlant(plantKind(s)).toDataUri()} alt="" width={PLANT_W} height={PLANT_H} />
+          <span class="plant-label">
+            <span class="plant-name">{s.name}</span>
+            <span class="plant-status">{STATUS_LABEL[s.status]}</span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</nav>

@@ -19,67 +19,57 @@ async function render(service: Service) {
   return parse(html);
 }
 
-const rowLabels = (root: ReturnType<typeof parse>) =>
-  root.querySelectorAll('.details-info th').map((th) => th.text.trim());
+const labels = (root: ReturnType<typeof parse>, table: string) =>
+  root.querySelectorAll(`${table} th`).map((th) => th.text.trim());
+
+const shot = { src: '/shots/x/1.jpg', alt: 'one', width: 1280, height: 800 };
 
 describe('ServiceDetails', () => {
-  test('is a hidden expand row spanning the table, id = service id', async () => {
-    const root = await render(base);
-    const row = root.querySelector('tr.svc-more#x')!;
-    expect(row).not.toBeNull();
-    expect(row.querySelector('td')?.getAttribute('colspan')).toBe('4');
-    expect(root.querySelector('.more-box')?.getAttribute('role')).toBe('region');
-    expect(root.querySelector('.more-box')?.getAttribute('aria-label')).toContain('X Service');
-    expect(root.querySelector('[role=dialog]')).toBeNull();
-    expect(root.querySelector('.details-close')).toBeNull();
+  test('is a labelled region with the service id', async () => {
+    const panel = (await render(base)).querySelector('.svc-panel')!;
+    expect(panel.id).toBe('x');
+    expect(panel.getAttribute('role')).toBe('region');
+    expect(panel.getAttribute('aria-label')).toContain('X Service');
   });
 
-  test('shows the description', async () => {
-    const root = await render(base);
-    expect(root.querySelector('.more-box')?.text).toContain('설명 문단입니다.');
+  test('a minimal service shows only its description: no empty parts', async () => {
+    const panel = (await render(base)).querySelector('.svc-panel')!;
+    expect(panel.text.trim()).toBe('설명 문단입니다.');
+    expect(panel.querySelectorAll('table, .details-why, .details-shots')).toHaveLength(0);
   });
 
-  test('description comes first, before the info table and screenshots', async () => {
+  test('order: why, description, facts, screenshots, stack', async () => {
     const root = await render({
       ...base,
-      screenshots: [{ src: '/shots/x/1.jpg', alt: 'one', width: 1280, height: 800 }],
+      why: '필요해서',
+      since: '2026',
+      stack: [{ label: 'front', value: 'React 19' }],
+      screenshots: [shot],
     });
     const order = root
-      .querySelector('.more-box')!
+      .querySelector('.svc-panel')!
       .childNodes.filter((n) => 'classList' in n)
       .map((n) => (n as unknown as { classList: { value: string[] } }).classList.value[0]);
-    expect(order).toEqual(['details-desc', 'details-info', 'details-shots']);
+    expect(order).toEqual(['details-why', 'details-desc', 'details-info', 'details-shots', 'details-stack']);
+    expect(root.querySelector('.details-why')?.text).toMatch(/왜 만들었나\s*필요해서/);
   });
 
-  test('shows status label', async () => {
-    const root = await render(base);
-    expect(root.querySelector('.details-info')?.text).toContain('archived');
-  });
-
-  test('no url → no site row; url → site row linking to it', async () => {
-    expect(rowLabels(await render(base))).not.toContain('site');
-    const withUrl = await render({ ...base, url: 'https://x.example' });
-    expect(rowLabels(withUrl)).toContain('site');
-    expect(withUrl.querySelector('.details-info a')?.getAttribute('href')).toBe('https://x.example');
-  });
-
-  test('since and period rows appear only when set', async () => {
-    expect(rowLabels(await render(base))).toEqual(['status']);
-    expect(rowLabels(await render({ ...base, since: '2026', period: '2024 – 2025' }))).toEqual([
-      'status',
-      'since',
-      'period',
+  test('facts appear only when set, with links to site and repository', async () => {
+    const root = await render({
+      ...base,
+      url: 'https://x.example',
+      repo: 'https://github.com/x/y',
+      since: '2026',
+      period: '2024 – 2025',
+    });
+    expect(labels(root, '.details-info')).toEqual(['사이트', 'GitHub', '시작', '운영 기간']);
+    expect(root.querySelectorAll('.details-info a').map((a) => a.getAttribute('href'))).toEqual([
+      'https://x.example',
+      'https://github.com/x/y',
     ]);
   });
 
-  test('repo → source row linking to the repository', async () => {
-    expect(rowLabels(await render(base))).not.toContain('source');
-    const root = await render({ ...base, repo: 'https://github.com/x/y' });
-    expect(rowLabels(root)).toContain('source');
-    expect(root.querySelector('.details-info a[href="https://github.com/x/y"]')).not.toBeNull();
-  });
-
-  test('stack rows follow a stack heading, in data order', async () => {
+  test('stack rows keep their labels and data order', async () => {
     const root = await render({
       ...base,
       stack: [
@@ -87,17 +77,8 @@ describe('ServiceDetails', () => {
         { label: 'back', value: 'Spring Boot 3' },
       ],
     });
-    expect(rowLabels(root)).toEqual(['status', 'stack', 'front', 'back']);
-    expect(root.querySelector('.details-info')?.text).toContain('Spring Boot 3');
-  });
-
-  test('no stack → no stack heading', async () => {
-    expect(rowLabels(await render(base))).not.toContain('stack');
-  });
-
-  test('zero screenshots → no screenshot container', async () => {
-    const root = await render(base);
-    expect(root.querySelector('.details-shots')).toBeNull();
+    expect(labels(root, '.details-stack')).toEqual(['front', 'back']);
+    expect(root.querySelector('.details-stack')?.text).toContain('Spring Boot 3');
   });
 
   test('n screenshots → n lazy images with alt and size', async () => {

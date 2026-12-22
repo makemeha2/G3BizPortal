@@ -1,75 +1,72 @@
 ---
-import { STATUS_LABEL, type Service } from '../data/types';
+import type { Service } from '../data/types';
 
 interface Props {
   service: Service;
 }
 const { service: s } = Astro.props;
+
+const links = [
+  { label: '사이트', url: s.url },
+  { label: 'GitHub', url: s.repo },
+].filter((l): l is { label: string; url: string } => l.url !== undefined);
+const facts = [
+  { label: '시작', value: s.since },
+  { label: '운영 기간', value: s.period },
+].filter((f) => f.value);
 ---
 
-<tr class="svc-more" id={s.id}>
-  <td colspan="4">
-    <div class="more-box" role="region" aria-label={`${s.name} details`}>
-      <p class="details-desc">{s.description}</p>
+<div class="svc-panel" id={s.id} role="region" aria-label={`${s.name} 자세히`}>
+  {s.why && <p class="details-why"><b>왜 만들었나</b> {s.why}</p>}
+  <p class="details-desc">{s.description}</p>
+  {
+    links.length + facts.length > 0 && (
       <table class="details-info">
         <tbody>
-          <tr><th scope="row">status</th><td>{STATUS_LABEL[s.status]}</td></tr>
-          {
-            s.url && (
-              <tr>
-                <th scope="row">site</th>
-                <td>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    {s.url.replace(/^https:\/\//, '')}
-                  </a>{' '}
-                  ↗
-                </td>
-              </tr>
-            )
-          }
-          {
-            s.repo && (
-              <tr>
-                <th scope="row">source</th>
-                <td>
-                  <a href={s.repo} target="_blank" rel="noopener noreferrer">
-                    {s.repo.replace(/^https:\/\//, '')}
-                  </a>{' '}
-                  ↗
-                </td>
-              </tr>
-            )
-          }
-          {s.since && <tr><th scope="row">since</th><td>{s.since}</td></tr>}
-          {s.period && <tr><th scope="row">period</th><td>{s.period}</td></tr>}
-          {
-            s.stack && s.stack.length > 0 && (
-              <>
-                <tr class="stack-head">
-                  <th scope="rowgroup" colspan="2">stack</th>
-                </tr>
-                {s.stack.map((row) => (
-                  <tr class="stack-row">
-                    <th scope="row">{row.label}</th>
-                    <td>{row.value}</td>
-                  </tr>
-                ))}
-              </>
-            )
-          }
+          {links.map((l) => (
+            <tr>
+              <th scope="row">{l.label}</th>
+              <td>
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.url.replace(/^https:\/\/(github\.com\/)?/, '')}
+                </a>
+              </td>
+            </tr>
+          ))}
+          {facts.map((f) => (
+            <tr>
+              <th scope="row">{f.label}</th>
+              <td>{f.value}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
-      {
-        s.screenshots.length > 0 && (
-          <div class="details-shots">
-            {s.screenshots.map((shot) => (
-              <a href={shot.src} target="_blank" rel="noopener">
-                <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" />
-              </a>
-            ))}
-          </div>
-        )
-      }
-    </div>
-  </td>
-</tr>
+    )
+  }
+  {
+    s.screenshots.length > 0 && (
+      <div class="details-shots">
+        {s.screenshots.map((shot) => (
+          <a href={shot.src} target="_blank" rel="noopener" style={`--ratio: ${shot.width / shot.height}`}>
+            <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    )
+  }
+  {
+    s.stack && s.stack.length > 0 && (
+      <table class="details-stack">
+        <caption>기술 스택</caption>
+        <tbody>
+          {s.stack.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+</div>

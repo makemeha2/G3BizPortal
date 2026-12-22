@@ -32,26 +32,33 @@ now: {
 
 ### 서비스 추가 · 삭제 · 순서 바꾸기
 
-`services` 배열에 항목을 추가하거나 지웁니다. **배열 순서가 곧 표의 순서**입니다.
+`services` 배열에 항목을 추가하거나 지웁니다. **배열 순서가 곧 숲과 목록의 순서**입니다.
 
 ```ts
 {
   id: 'my-app',                 // 영어 소문자·숫자·하이픈. 주소 g3biz.kr/#my-app 이 됩니다
   name: 'My App',
   url: 'https://my-app.example',// 없으면 지우세요 (종료·출시 전 서비스)
-  repo: 'https://github.com/makemeha2/my-app', // 공개 저장소만. 없으면 지우세요 (GitHub 아이콘이 사라짐)
+  repo: 'https://github.com/makemeha2/my-app', // 공개 저장소만. 없으면 지우세요
   status: 'running',            // 'running' | 'coming-soon' | 'archived'
-  summary: '표에 보이는 한 줄 설명',
-  description: 'details(아래로 펼침)에 보이는 설명.\n줄바꿈은 \\n 으로.',
+  tree: 'oak',                  // 선택, running만: 'oak'(둥근 나무) | 'pine'(침엽수) | 'fruit'(열매 나무)
+  // regrowing: true,           // 선택, archived만: 후속을 기획 중이면 그루터기에 새순이 돋습니다
+  summary: '목록에 보이는 짧은 한 줄 설명',
+  why: '왜 만들었는지 한 줄',     // 선택. '자세히' 맨 위에 보입니다
+  description: '자세히를 누르면 보이는 설명.\n줄바꿈은 \\n 으로.',
   since: '2026',                // 선택
   period: '2024 – 2025',        // 선택 (종료된 서비스의 운영 기간 등)
-  stack: [                      // details에 보이는 기술 스택. 없으면 지우세요
+  stack: [                      // '자세히'에 보이는 기술 스택. 없으면 지우세요
     { label: 'front', value: 'React 19 · TypeScript' },
     { label: 'infra', value: 'Cloudflare Pages' },
   ],
   screenshots: [],              // 0~3장
 },
 ```
+
+**그림은 상태를 따라갑니다.** `running`은 나무, `coming-soon`은 새싹, `archived`는 그루터기입니다.
+상태를 바꿀 때 맞지 않는 `tree`나 `regrowing`이 남아 있으면 `npm test` 가 지우라고 알려줍니다.
+도트 글꼴과 링크 미리보기 이미지(`/og.png`)는 빌드할 때 이 파일의 내용으로 자동으로 다시 만들어집니다.
 
 ### 스크린샷 넣기
 

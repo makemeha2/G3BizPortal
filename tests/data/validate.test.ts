@@ -115,6 +115,31 @@ describe('validateSite', () => {
     expect(errorsFor(siteWith({ services: [bad] }))).toContain('unknown key "vlaue"');
   });
 
+  test('accepts why, tree on running and regrowing on archived services', () => {
+    const services = [
+      svc({ why: '이유', tree: 'pine' }),
+      svc({ id: 'old', status: 'archived', regrowing: true, screenshots: [] }),
+    ];
+    expect(validateSite(siteWith({ services }))).toEqual([]);
+  });
+
+  test('rejects an empty why', () => {
+    expect(errorsFor(siteWith({ services: [svc({ why: ' ' })] }))).toContain('why is empty');
+  });
+
+  test('rejects an unknown tree', () => {
+    expect(errorsFor(siteWith({ services: [svc({ tree: 'palm' as never })] }))).toContain('invalid tree "palm"');
+  });
+
+  test('rejects tree on a service that is not running', () => {
+    const bad = svc({ status: 'coming-soon', tree: 'oak' });
+    expect(errorsFor(siteWith({ services: [bad] }))).toContain('tree only applies to running');
+  });
+
+  test('rejects regrowing on a service that is not archived', () => {
+    expect(errorsFor(siteWith({ services: [svc({ regrowing: true })] }))).toContain('regrowing only applies to archived');
+  });
+
   test('rejects empty summary', () => {
     expect(errorsFor(siteWith({ services: [svc({ summary: '  ' })] }))).toContain('summary');
   });

@@ -1,7 +1,7 @@
-import { STATUS_LABEL, type Site } from './types';
+import { STATUS_LABEL, TREE_KINDS, type Site } from './types';
 
 const SITE_KEYS = ['title', 'tagline', 'about', 'now', 'contacts', 'services'];
-const SERVICE_KEYS = ['id', 'name', 'url', 'status', 'summary', 'description', 'since', 'period', 'screenshots', 'repo', 'stack'];
+const SERVICE_KEYS = ['id', 'name', 'url', 'status', 'summary', 'description', 'since', 'period', 'screenshots', 'repo', 'stack', 'why', 'tree', 'regrowing'];
 const STACK_KEYS = ['label', 'value'];
 const SHOT_KEYS = ['src', 'alt', 'width', 'height'];
 
@@ -37,6 +37,14 @@ export function validateSite(site: Site): string[] {
     seen.add(s.id);
     if (!ID_RE.test(s.id)) errors.push(`invalid id (use a-z, 0-9, -): "${s.id}"`);
     if (blank(s.summary)) errors.push(`${s.id}: summary is empty`);
+    if (s.why !== undefined && blank(s.why)) errors.push(`${s.id}: why is empty (remove it to hide the line)`);
+    if (s.tree !== undefined) {
+      if (!TREE_KINDS.includes(s.tree)) errors.push(`${s.id}: invalid tree "${s.tree}" (use ${TREE_KINDS.join(', ')})`);
+      if (s.status !== 'running') errors.push(`${s.id}: tree only applies to running services (remove it)`);
+    }
+    if (s.regrowing && s.status !== 'archived') {
+      errors.push(`${s.id}: regrowing only applies to archived services (remove it)`);
+    }
     if (s.url !== undefined && !s.url.startsWith('https://')) errors.push(`${s.id}: url must be https: "${s.url}"`);
     if (s.repo !== undefined && !s.repo.startsWith('https://github.com/')) {
       errors.push(`${s.id}: repo must start with https://github.com/: "${s.repo}"`);

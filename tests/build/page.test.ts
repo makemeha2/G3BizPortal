@@ -1,77 +1,84 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { site } from '../../src/data/site';
 import { STATUS_LABEL } from '../../src/data/types';
-import { loadBuiltPage } from './load';
+import { builtCss, loadBuiltPage } from './load';
 
 const root = loadBuiltPage();
+const ids = site.services.map((s) => s.id);
 
-describe('services table', () => {
-  const rows = root.querySelectorAll('tr[data-service]');
+describe('grove', () => {
+  const plants = root.querySelectorAll('.grove a.plant');
 
-  test('has one row per service, in data order', () => {
-    expect(rows.map((r) => r.getAttribute('data-service'))).toEqual(site.services.map((s) => s.id));
+  test('has one plant per service, in data order', () => {
+    expect(plants.map((p) => p.getAttribute('data-toggle'))).toEqual(ids);
   });
 
-  test.each(site.services)('$id: name links only when url is set', (s) => {
-    const nameCell = root.querySelector(`tr[data-service="${s.id}"] .svc-name`)!;
-    const link = nameCell.querySelector('a');
-    if (s.url) expect(link?.getAttribute('href')).toBe(s.url);
-    else expect(link).toBeNull();
-    expect(nameCell.text).toContain(s.name);
-  });
-
-  test.each(site.services)('$id: status label and details link', (s) => {
-    const row = root.querySelector(`tr[data-service="${s.id}"]`)!;
-    expect(row.querySelector('.svc-status')?.text.trim()).toBe(STATUS_LABEL[s.status]);
-    expect(row.querySelector('a.details-link')?.getAttribute('href')).toBe(`#${s.id}`);
+  test.each(site.services)('$id: shows the name and the status in words', (s) => {
+    const plant = root.querySelector(`.grove [data-toggle="${s.id}"]`)!;
+    expect(plant.text).toContain(s.name);
+    expect(plant.text).toContain(STATUS_LABEL[s.status]);
+    expect(plant.querySelector('img')?.getAttribute('alt')).toBe('');
   });
 });
 
-describe('service icon buttons', () => {
-  test.each(site.services)('$id: three aligned slots: site, repo, details', (s) => {
-    const slots = root.querySelectorAll(`tr[data-service="${s.id}"] .svc-icons > *`);
-    expect(slots).toHaveLength(3);
-    const [siteSlot, repoSlot, detailsSlot] = slots;
-    if (s.url) expect(siteSlot.getAttribute('href')).toBe(s.url);
-    else expect(siteSlot.tagName).not.toBe('A');
-    if (s.repo) expect(repoSlot.getAttribute('href')).toBe(s.repo);
-    else expect(repoSlot.tagName).not.toBe('A');
-    expect(detailsSlot.getAttribute('href')).toBe(`#${s.id}`);
+describe('service list', () => {
+  test('has one item per service, in data order', () => {
+    expect(root.querySelectorAll('li.svc').map((r) => r.getAttribute('data-service'))).toEqual(ids);
   });
 
-  test('every icon link is an svg with an accessible name and a tooltip, no visible text', () => {
-    const links = root.querySelectorAll('.svc-icons a');
-    expect(links.length).toBeGreaterThan(0);
-    for (const a of links) {
-      expect(a.querySelector('svg'), a.toString()).not.toBeNull();
-      expect(a.getAttribute('aria-label')).toBeTruthy();
-      expect(a.getAttribute('title')).toBeTruthy();
-      expect(a.text.trim()).toBe('');
+  test.each(site.services)('$id: name, summary, status; site link only when url is set', (s) => {
+    const row = root.querySelector(`li[data-service="${s.id}"] .svc-row`)!;
+    expect(row.querySelector('.svc-name')?.text.trim()).toBe(s.name);
+    expect(row.querySelector('.svc-summary')?.text.trim()).toBe(s.summary);
+    expect(row.querySelector('.svc-status')?.text.trim()).toBe(STATUS_LABEL[s.status]);
+    const link = row.querySelector('.svc-site');
+    if (s.url) {
+      expect(link?.getAttribute('href')).toBe(s.url);
+      expect(link?.getAttribute('rel')).toContain('noopener');
+      expect(link?.text).toContain('사이트 열기');
+      expect(link?.text).toContain(s.name);
+    } else {
+      expect(link).toBeNull();
+    }
+  });
+});
+
+describe('opening details', () => {
+  test('one panel per service, inside its own list item', () => {
+    for (const id of ids) expect(root.querySelector(`li[data-service="${id}"] > .svc-panel`)?.id, id).toBe(id);
+    expect(root.querySelectorAll('.svc-panel')).toHaveLength(ids.length);
+  });
+
+  test('plant and 자세히 both link to the panel and start collapsed', () => {
+    for (const id of ids) {
+      const toggles = root.querySelectorAll(`a[data-toggle="${id}"]`);
+      expect(toggles, id).toHaveLength(2);
+      for (const a of toggles) {
+        expect(a.getAttribute('href')).toBe(`#${id}`);
+        expect(a.getAttribute('aria-controls')).toBe(id);
+        expect(a.getAttribute('aria-expanded')).toBe('false');
+      }
+      expect(root.querySelector(`li[data-service="${id}"] .svc-more`)?.text).toContain('자세히');
     }
   });
 
-  test('external icon links open in a new tab with rel=noopener', () => {
-    for (const a of root.querySelectorAll('.svc-icons a.site-link, .svc-icons a.repo-link')) {
-      expect(a.getAttribute('target')).toBe('_blank');
-      expect(a.getAttribute('rel')).toContain('noopener');
-    }
-  });
-
-  test('heyso-minigames links its public GitHub repo', () => {
-    expect(site.services.find((s) => s.id === 'heyso-minigames')?.repo).toBe(
-      'https://github.com/makemeha2/HeysoMiniGames',
-    );
+  test('panels are hidden until opened: by :target without JS, by .open with JS', () => {
+    const css = builtCss();
+    expect(css).toMatch(/\.svc-panel\{[^}]*display:none/);
+    expect(css).toMatch(/html:not\(\.js\) \.svc-panel:target,\s*\.svc-panel\.open\{display:block\}/);
   });
 });
 
 describe('page content', () => {
   test('h1 is the GGG title', () => {
-    expect(root.querySelector('h1')?.text).toContain('GGG — Greater Good Grove');
+    expect(root.querySelector('h1')?.text.replace(/\s+/g, ' ').trim()).toBe('GGG Greater Good Grove');
   });
 
-  test('now section shows the date', () => {
+  test('tagline, now and about are on the page', () => {
+    expect(root.querySelector('.tagline')?.text).toBe(site.tagline);
     expect(root.querySelector('#now')?.text).toContain(site.now.date);
+    expect(root.querySelector('#now')?.text).toContain(site.now.text);
+    for (const line of site.about) expect(root.querySelector('#about')?.text).toContain(line);
   });
 
   test('contact links match data, external ones have rel=noopener', () => {
@@ -82,9 +89,10 @@ describe('page content', () => {
     }
   });
 
-  test('no external stylesheets or scripts', () => {
+  test('no external stylesheets, scripts or fonts', () => {
     for (const l of root.querySelectorAll('link[rel=stylesheet]')) expect(l.getAttribute('href')).not.toMatch(/^https?:/);
     for (const s of root.querySelectorAll('script[src]')) expect(s.getAttribute('src')).not.toMatch(/^https?:/);
+    expect(builtCss()).not.toMatch(/url\(\s*["']?https?:/);
   });
 
   test('has description, og:title and icon', () => {
@@ -95,40 +103,12 @@ describe('page content', () => {
 });
 
 test('long unbroken names and summaries wrap instead of overflowing', () => {
-  const css = readdirSync('dist/_astro')
-    .filter((f) => f.endsWith('.css'))
-    .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
-    .join('');
-  for (const sel of ['.svc-name', '.svc-summary']) {
-    const rules = css.match(new RegExp(`[^}]*${sel.replace('.', '\\.')}[^{]*\\{[^}]*\\}`, 'g')) ?? [];
+  for (const sel of ['.svc-name', '.svc-summary', '.plant-name']) {
+    const rules = builtCss().match(new RegExp(`[^}]*${sel.replace('.', '\\.')}[^{]*\\{[^}]*\\}`, 'g')) ?? [];
     expect(rules.some((r) => /overflow-wrap:\s*anywhere/.test(r)), sel).toBe(true);
   }
 });
 
-const builtCss = () =>
-  readdirSync('dist/_astro')
-    .filter((f) => f.endsWith('.css'))
-    .map((f) => readFileSync(`dist/_astro/${f}`, 'utf8'))
-    .join('');
-
-test('Nanum Gothic is self-hosted and used as the body font', () => {
-  const css = builtCss();
-  const faces = css.match(/@font-face\{[^}]*Nanum Gothic[^}]*\}/g) ?? [];
-  expect(faces.length).toBeGreaterThan(0);
-  for (const f of faces) expect(f).not.toMatch(/url\(\s*["']?https?:/);
-  expect(css).toMatch(/--font:\s*["']?Nanum Gothic/);
-});
-
-test('page is wide on desktop (1200px)', () => {
-  expect(builtCss()).toMatch(/\.page\{[^}]*max-width:1200px/);
-});
-
-test('screenshots share one row, at most a third of the width each', () => {
-  expect(builtCss()).toMatch(/\.details-shots a\{[^}]*max-width:calc\(33\.333% - 8px\)/);
-});
-
-test('expand rows are hidden until opened', () => {
-  const css = builtCss();
-  expect(css).toMatch(/\.services>tbody>tr\.svc-more\{display:none\}/);
-  expect(css).toMatch(/\.js \.services>tbody>tr\.svc-more\.open\{/);
+test('no gradients, shadows or motion', () => {
+  expect(builtCss()).not.toMatch(/gradient\(|box-shadow|transition|animation|@keyframes/);
 });

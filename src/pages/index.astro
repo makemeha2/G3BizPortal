@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Contacts from '../components/Contacts.astro';
-import ServiceTable from '../components/ServiceTable.astro';
+import Grove from '../components/Grove.astro';
+import ServiceList from '../components/ServiceList.astro';
 import { existsSync } from 'node:fs';
 import { site } from '../data/site';
 import { assertValidSite } from '../data/validate';
@@ -11,35 +12,33 @@ assertValidSite(site, (src) => existsSync(`public${src}`));
 ---
 
 <Base title={site.title} description={site.tagline}>
-  <div class="page">
-    <header class="head">
-      <h1><span class="logo-inline">GGG</span><span class="title-dash"> — </span>Greater Good Grove</h1>
-      <p class="tagline">{site.tagline}</p>
-    </header>
-
-    <div class="side-logo" aria-hidden="true">GGG</div>
-
+  <header class="head wrap">
+    <h1><span class="logo">GGG</span> <span class="full-name">Greater Good Grove</span></h1>
+    <p class="tagline">{site.tagline}</p>
     <Contacts contacts={site.contacts} />
+  </header>
 
-    <main class="body">
-      <section id="services" aria-labelledby="services-heading">
-        <h2 id="services-heading">services</h2>
-        <ServiceTable services={site.services} />
-      </section>
+  <main>
+    <Grove services={site.services} />
 
+    <section id="services" class="wrap" aria-labelledby="services-heading">
+      <h2 id="services-heading" class="visually-hidden">서비스</h2>
+      <ServiceList services={site.services} />
+    </section>
+
+    <div class="notes wrap">
       <section id="now" aria-labelledby="now-heading">
-        <h2 id="now-heading">now</h2>
-        <p><time datetime={site.now.date} class="dim">{site.now.date}</time> {site.now.text}</p>
+        <h2 id="now-heading">지금 하는 일</h2>
+        <time datetime={site.now.date}>{site.now.date}</time>
+        <p>{site.now.text}</p>
       </section>
 
       <section id="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">about</h2>
-        <p>{site.about.map((line, i) => (i === 0 ? line : [<br />, line]))}</p>
+        <h2 id="about-heading">소개</h2>
+        {site.about.map((line) => <p>{line}</p>)}
       </section>
-    </main>
-
-    <footer class="foot dim">g3biz.kr</footer>
-  </div>
+    </div>
+  </main>
 
   <script>
     import { initDetails } from '../scripts/details';

@@ -7,8 +7,7 @@ interface Props {
 const { contacts } = Astro.props;
 ---
 
-<nav class="contacts" aria-labelledby="contact-heading">
-  <h2 id="contact-heading">contact</h2>
+<nav class="contacts" aria-label="연락처">
   <ul>
     {
       contacts.map((c) =>
