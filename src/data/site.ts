@@ -53,7 +53,7 @@ export const site: Site = {
       url: 'https://blog.g3biz.kr',
       status: 'running',
       tree: 'pine',
-      summary: 'AI 코딩 에이전트 함께 서비스를 만들며 남기는 기록입니다.',
+      summary: 'AI 코딩 에이전트와 함께 서비스를 만들며 남기는 기록입니다.',
       description:
         'OrderFit으로 1인 SaaS 창업을 하며 내린 결정과 직접 써 본 기술을 회고하고 공유합니다. 그 밖에 개발하며 경험한 것들도 기록합니다.',
       stack: [
