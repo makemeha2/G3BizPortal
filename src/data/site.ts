@@ -49,20 +49,19 @@ export const site: Site = {
     },
     {
       id: 'orderfit-blog',
-      name: 'OrderFit Blog',
-      url: 'https://blog.orderfit.biz',
+      name: 'GGG 블로그',
+      url: 'https://blog.g3biz.kr',
       status: 'running',
       tree: 'pine',
-      summary: 'AI 코딩 에이전트와 혼자 개발하며 남기는 기록입니다.',
+      summary: 'AI 코딩 에이전트 함께 서비스를 만들며 남기는 기록입니다.',
       description:
-        'OrderFit을 AI 코딩 에이전트와 함께 혼자 만들며 내린 결정과 시행착오를 기록하는 블로그입니다.\n' +
-        '설계 문서 작성, Git·CI 정책, 에이전트 지침서(AGENTS.md) 같은 1인 개발 회고를 씁니다.',
+        'OrderFit으로 1인 SaaS 창업을 하며 내린 결정과 직접 써 본 기술을 회고하고 공유합니다. 그 밖에 개발하며 경험한 것들도 기록합니다.',
       stack: [
         { label: 'build', value: 'Docusaurus 3 · React 19 · MDX' },
         { label: 'infra', value: 'Cloudflare Pages' },
       ],
       screenshots: [
-        { src: '/shots/orderfit-blog/1.jpg', alt: 'OrderFit 블로그 글 목록', width: 1280, height: 810 },
+        { src: '/shots/orderfit-blog/1.jpg', alt: 'GGG 블로그 글 목록', width: 1280, height: 810 },
       ],
     },
     {
