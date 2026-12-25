@@ -67,7 +67,7 @@ export const site: Site = {
     {
       id: 'heyso-minigames',
       name: '이현과 돼지파티',
-      url: 'https://heyso-minigames.pages.dev',
+      url: 'https://minigames.g3biz.kr',
       repo: 'https://github.com/makemeha2/HeysoMiniGames',
       status: 'running',
       tree: 'fruit',
