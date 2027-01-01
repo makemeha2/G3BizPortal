@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ask-ggg",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "routes": [{ "pattern": "ask.g3biz.kr", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Run near Seoul: the Claude API does not serve every region.
+  "placement": { "region": "aws:ap-northeast-2" },
+  // Keep the variables set in the Cloudflare dashboard when deploying again.
+  "keep_vars": true,
+  // Public values only; worker/.dev.vars overrides them locally.
+  "vars": {
+    "ASK_ORIGINS": "https://g3biz.kr",
+    "ASK_HOSTNAMES": "g3biz.kr"
+  },
+  "ai_search": [{ "binding": "SEARCH", "instance_name": "ask-ggg", "remote": true }],
+  // Daily question counts: one object per day.
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "DailyCounter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyCounter"] }],
+  // Question history and reusable answers.
+  // The database does not exist yet: add its database_id when it is created.
+  "d1_databases": [{ "binding": "DB", "database_name": "ask-ggg", "migrations_dir": "migrations" }],
+  // Delete old rows every day at 18:00 UTC (03:00 Korean time).
+  "triggers": { "crons": ["0 18 * * *"] },
+  // No automatic request logs, so no request details are kept.
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

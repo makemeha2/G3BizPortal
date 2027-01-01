@@ -1,0 +1,11 @@
+{
+  // The Node scripts. Node's types stay out of the Worker's own type check.
+  // Workers types are needed too: the scripts share modules with the Worker.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "@cloudflare/workers-types"],
+    // Node runs these files directly, by removing the types.
+    "erasableSyntaxOnly": true
+  },
+  "include": ["."]
+}

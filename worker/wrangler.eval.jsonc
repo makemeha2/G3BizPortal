@@ -1,0 +1,14 @@
+// For `npm run eval` only: a Worker on this PC that answers without the human
+// check and the daily counts. Never deploy it. No address is set here, and it
+// answers nothing without the token the eval command makes up.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ask-ggg-eval",
+  "main": "src/eval-entry.ts",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "preview_urls": false,
+  "ai_search": [{ "binding": "SEARCH", "instance_name": "ask-ggg", "remote": true }],
+  // The eval command passes these through its process environment.
+  "secrets": { "required": ["ANTHROPIC_API_KEY", "BANNED_WORDS", "EVAL_TOKEN"] }
+}
