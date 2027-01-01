@@ -5,6 +5,21 @@ Astro로 만들고, Cloudflare Pages에 올라갑니다.
 
 배포·도메인 연결은 [docs/deploy-guide.md](docs/deploy-guide.md)를 보세요.
 
+## 물어보기
+
+방문자의 질문에 승인한 문서만 읽고 답하는 띠입니다. 사이트와 따로 배포하는 `worker/` 가 답을 만듭니다.
+설정, 로컬 실행, 문서 올리기, 끄는 방법은 [물어보기 운영 안내](docs/deploy-guide.md#물어보기-운영-안내)에 있습니다.
+
+`worker` 폴더에서 쓰는 명령:
+
+```bash
+npm test                # 자동 테스트 (실제 검색·Claude를 부르지 않음)
+npm run docs -- check   # 문서 확인 (approve, upload)
+npm run eval -- --model <이름>
+npm run examples -- approve <결과 파일>
+npm run scan-public     # push 전에 금지어와 키 확인
+```
+
 ## 로컬에서 실행하기
 
 Node 26이 필요합니다(`.node-version`).
