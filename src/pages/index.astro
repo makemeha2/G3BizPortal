@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Ask from '../components/Ask.astro';
 import Contacts from '../components/Contacts.astro';
 import Grove from '../components/Grove.astro';
 import ServiceList from '../components/ServiceList.astro';
@@ -21,6 +22,8 @@ assertValidSite(site, (src) => existsSync(`public${src}`));
   <main>
     <Grove services={site.services} />
 
+    <Ask contacts={site.contacts} />
+
     <section id="services" class="wrap" aria-labelledby="services-heading">
       <h2 id="services-heading" class="visually-hidden">서비스</h2>
       <ServiceList services={site.services} />
@@ -41,7 +44,16 @@ assertValidSite(site, (src) => existsSync(`public${src}`));
   </main>
 
   <script>
+    import { ASK_SITE_KEY_DEVELOPMENT, ASK_SITE_KEY_PRODUCTION } from '../data/ask';
+    import { initAsk, turnstileCheck } from '../scripts/ask';
     import { initDetails } from '../scripts/details';
     initDetails(document);
+
+    // `astro dev` talks to a local Worker; every build talks to the public one.
+    const dev = import.meta.env.DEV;
+    initAsk(document, {
+      endpoint: dev ? 'http://localhost:8787' : 'https://ask.g3biz.kr',
+      check: turnstileCheck(document, dev ? ASK_SITE_KEY_DEVELOPMENT : ASK_SITE_KEY_PRODUCTION),
+    });
   </script>
 </Base>

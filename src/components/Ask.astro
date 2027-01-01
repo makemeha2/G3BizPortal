@@ -1,0 +1,67 @@
+---
+import { soilEdge, soilSpecks } from '../art/soil';
+import { ASK_EXAMPLES, ASK_MAX_LENGTH } from '../data/ask';
+import type { Contact } from '../data/types';
+
+interface Props {
+  contacts: Contact[];
+}
+const { contacts } = Astro.props;
+
+const tiles = [
+  `--soil-edge: url(${soilEdge().toDataUri()})`,
+  `--soil-specks: url(${soilSpecks().toDataUri()})`,
+].join('; ');
+---
+
+{/* Hidden by CSS only when scripts are off, so the page never moves when a script runs late. */}
+<noscript><style is:inline>.ask { display: none; }</style></noscript>
+
+<section class="ask" aria-labelledby="ask-heading" style={tiles}>
+  <div class="wrap">
+    <form class="ask-form" novalidate>
+      <h2 id="ask-heading">GGG에 대해 물어보기</h2>
+      <input
+        class="ask-input"
+        type="text"
+        maxlength={ASK_MAX_LENGTH}
+        autocomplete="off"
+        placeholder="궁금한 점을 적어 주세요"
+        aria-labelledby="ask-heading"
+        aria-describedby="ask-notice"
+      />
+      <button class="ask-submit" type="submit">묻기</button>
+      <div class="ask-check"></div>
+      <div class="ask-examples" role="group" aria-label="예시 질문">
+        {ASK_EXAMPLES.map((example) => <button type="button" data-example>{example}</button>)}
+      </div>
+    </form>
+
+    <p class="ask-notice" id="ask-notice">
+      개인정보는 적지 마세요. 질문은 외부 AI(Claude)로 전달되고, 질문과 답변은 개선을 위해 90일간 저장됩니다.
+    </p>
+
+    <div class="ask-result" role="status">
+      <p class="ask-question" hidden><b>질문</b><span></span></p>
+      <p class="ask-answer" hidden></p>
+      <p class="ask-sources" hidden><span>근거:</span></p>
+      <div class="ask-contacts" hidden>
+        {
+          contacts.map((c) =>
+            c.url.startsWith('https://') ? (
+              <a href={c.url} target="_blank" rel="noopener noreferrer">
+                {c.label}
+              </a>
+            ) : (
+              <a href={c.url}>{c.label}</a>
+            ),
+          )
+        }
+      </div>
+      <div class="ask-foot" hidden>
+        <span class="ask-disclaimer">AI가 공개용 문서를 읽고 쓴 답이라 틀릴 수 있습니다.</span>
+        <button class="ask-close" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+</section>
